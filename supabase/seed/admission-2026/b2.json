@@ -265,23 +265,23 @@
    "variant_group": null,
    "variant": null,
    "type": "mcq_single",
-   "prompt": "Dans la configuration réseau d'un poste, à quoi correspond la passerelle par défaut ?",
+   "prompt": "Sous Windows, quelle commande affiche l'adresse IP du poste ?",
    "options": [
     {
      "id": "a",
-     "text": "À l'adresse du serveur DHCP, qui distribue la configuration réseau à tous les postes"
+     "text": "nslookup"
     },
     {
      "id": "b",
-     "text": "À l'adresse du routeur, par où passent les échanges vers les autres réseaux"
+     "text": "ipconfig"
     },
     {
      "id": "c",
-     "text": "À l'adresse de diffusion, qui touche tous les postes du réseau"
+     "text": "tracert"
     },
     {
      "id": "d",
-     "text": "À l'adresse du serveur DNS, qui traduit les noms en adresses IP"
+     "text": "ping"
     }
    ],
    "correct": [
@@ -289,7 +289,7 @@
    ],
    "points": 1,
    "domain": "Réseaux",
-   "explanation": "Quand la destination n'est pas dans son réseau, le poste envoie les données à sa passerelle (le routeur), qui les fait suivre. Sans passerelle, le poste ne sort pas de son réseau local."
+   "explanation": "ipconfig affiche la configuration réseau du poste : adresse IP, masque et passerelle. ping teste si une machine répond, nslookup interroge le DNS, tracert montre le chemin suivi."
   },
   {
    "position": 10,
@@ -389,23 +389,23 @@
    "variant_group": null,
    "variant": null,
    "type": "mcq_single",
-   "prompt": "Que donne la commande chmod 644 rapport.txt ?",
+   "prompt": "Sous Linux, quelle commande crée un dossier nommé projets ?",
    "options": [
     {
      "id": "a",
-     "text": "Le propriétaire peut seulement lire le fichier, les autres peuvent le lire et le modifier"
+     "text": "cd projets"
     },
     {
      "id": "b",
-     "text": "Le propriétaire peut lire et écrire, les autres peuvent seulement lire"
+     "text": "mkdir projets"
     },
     {
      "id": "c",
-     "text": "Le propriétaire peut tout faire, les autres n'ont aucun droit"
+     "text": "rm projets"
     },
     {
      "id": "d",
-     "text": "Tout le monde peut lire, écrire et exécuter le fichier"
+     "text": "touch projets"
     }
    ],
    "correct": [
@@ -413,7 +413,7 @@
    ],
    "points": 1,
    "domain": "Systèmes",
-   "explanation": "Lecture = 4, écriture = 2, exécution = 1. 6 = 4 + 2 (lecture et écriture) pour le propriétaire ; 4 (lecture seule) pour le groupe et pour les autres."
+   "explanation": "mkdir (make directory) crée un dossier. touch crée un fichier vide, cd entre dans un dossier existant, rm supprime."
   },
   {
    "position": 14,
@@ -763,23 +763,23 @@
    "variant_group": null,
    "variant": null,
    "type": "mcq_single",
-   "prompt": "Que demande le principe du moindre privilège ?",
+   "prompt": "Pourquoi faut-il verrouiller sa session quand on quitte son poste, même quelques minutes ?",
    "options": [
     {
      "id": "a",
-     "text": "De réserver l'accès au système aux seuls administrateurs"
+     "text": "Pour que les mises à jour s'installent plus vite pendant votre absence"
     },
     {
      "id": "b",
-     "text": "De donner tous les droits, puis de retirer ceux qui posent problème"
+     "text": "Pour que le poste consomme moins d'électricité pendant votre pause"
     },
     {
      "id": "c",
-     "text": "De changer les droits de tous les utilisateurs tous les trois mois"
+     "text": "Pour que le poste reste bien connecté au réseau jusqu'à votre retour"
     },
     {
      "id": "d",
-     "text": "De donner à chacun uniquement les droits nécessaires à son travail"
+     "text": "Pour que personne ne puisse utiliser le poste avec votre compte en votre absence"
     }
    ],
    "correct": [
@@ -787,7 +787,7 @@
    ],
    "points": 1,
    "domain": "Cybersécurité",
-   "explanation": "Moins un compte a de droits, moins une erreur ou un piratage de ce compte fait de dégâts. On part de zéro droit et on ajoute ce qui est nécessaire, pas l'inverse."
+   "explanation": "Une session ouverte donne accès à vos fichiers, à votre messagerie et à vos droits. Tout ce qui est fait pendant votre absence l'est en votre nom."
   },
   {
    "position": 26,
@@ -951,23 +951,23 @@
    "variant_group": null,
    "variant": null,
    "type": "mcq_single",
-   "prompt": "Qu'affiche ce code Python ?\nnotes = [12, 8, 15]\nprint(notes[1])",
+   "prompt": "Qu'affiche ce code Python ?\na = 5\nb = 3\nprint(a * b)",
    "options": [
     {
      "id": "a",
-     "text": "8"
-    },
-    {
-     "id": "b",
      "text": "15"
     },
     {
+     "id": "b",
+     "text": "53"
+    },
+    {
      "id": "c",
-     "text": "Une erreur"
+     "text": "a * b"
     },
     {
      "id": "d",
-     "text": "12"
+     "text": "8"
     }
    ],
    "correct": [
@@ -975,7 +975,7 @@
    ],
    "points": 1,
    "domain": "Scripting et programmation",
-   "explanation": "En Python, le premier élément d'une liste a l'indice 0. notes[1] est donc le deuxième élément : 8."
+   "explanation": "* est la multiplication : 5 × 3 = 15. Sans guillemets, a et b désignent les variables, pas les lettres."
   },
   {
    "position": 32,
@@ -1075,23 +1075,23 @@
    "variant_group": null,
    "variant": null,
    "type": "mcq_single",
-   "prompt": "Qu'affiche ce code Python ?\ni = 0\nwhile i < 3:\n    i = i + 1\nprint(i)",
+   "prompt": "Combien de fois ce code Python affiche-t-il le mot « ping » ?\nfor i in range(3):\n    print(\"ping\")",
    "options": [
     {
      "id": "a",
-     "text": "Rien : la boucle ne s'arrête jamais"
+     "text": "1 fois"
     },
     {
      "id": "b",
-     "text": "4"
+     "text": "4 fois"
     },
     {
      "id": "c",
-     "text": "3"
+     "text": "3 fois"
     },
     {
      "id": "d",
-     "text": "2"
+     "text": "2 fois"
     }
    ],
    "correct": [
@@ -1099,7 +1099,7 @@
    ],
    "points": 1,
    "domain": "Scripting et programmation",
-   "explanation": "i passe à 1, 2 puis 3. Quand i vaut 3, la condition i < 3 est fausse : la boucle s'arrête et on affiche 3."
+   "explanation": "range(3) produit les valeurs 0, 1 et 2 : la boucle fait donc trois tours."
   },
   {
    "position": 36,
@@ -1354,23 +1354,23 @@
    "variant_group": null,
    "variant": null,
    "type": "mcq_single",
-   "prompt": "Sur un poste, la commande ping 8.8.8.8 obtient des réponses, mais le navigateur indique que www.google.com est introuvable. Quelle est la cause la plus probable ?",
+   "prompt": "Un poste n'a plus du tout accès au réseau, alors que les postes voisins fonctionnent. Que vérifiez-vous en premier ?",
    "options": [
     {
      "id": "a",
-     "text": "La passerelle par défaut est en panne et ne répond plus à personne"
+     "text": "Que le pare-feu de l'entreprise n'est pas tombé en panne"
     },
     {
      "id": "b",
-     "text": "Le poste n'a pas reçu d'adresse IP"
+     "text": "Que le fournisseur d'accès à Internet n'a pas de coupure"
     },
     {
      "id": "c",
-     "text": "Le câble réseau du poste est débranché"
+     "text": "Que le serveur DNS de l'entreprise répond bien aux demandes"
     },
     {
      "id": "d",
-     "text": "La résolution des noms (DNS) ne fonctionne pas"
+     "text": "Que le câble réseau est bien branché, ou que le Wi-Fi est activé"
     }
    ],
    "correct": [
@@ -1378,30 +1378,30 @@
    ],
    "points": 1,
    "domain": "Logique et diagnostic",
-   "explanation": "Le ping vers une adresse IP d'Internet réussit : le câble, l'adresse IP et la passerelle fonctionnent. Ce qui échoue, c'est la traduction du nom en adresse : le DNS."
+   "explanation": "On commence par le plus simple et le plus proche du poste. Le DNS, le pare-feu et le fournisseur d'accès servent aussi les voisins, qui fonctionnent."
   },
   {
    "position": 45,
    "variant_group": null,
    "variant": null,
    "type": "mcq_single",
-   "prompt": "Un poste configuré en adressage automatique affiche l'adresse 169.254.12.80. Qu'est-ce que cela indique ?",
+   "prompt": "Un code est composé de 2 chiffres (chacun de 0 à 9). Combien de codes différents existe-t-il ?",
    "options": [
     {
      "id": "a",
-     "text": "Le pare-feu a bloqué l'adresse habituelle du poste"
+     "text": "18"
     },
     {
      "id": "b",
-     "text": "Le poste est relié directement à Internet, sans passer par la box"
+     "text": "20"
     },
     {
      "id": "c",
-     "text": "Le poste n'a pas obtenu d'adresse auprès du serveur DHCP"
+     "text": "100"
     },
     {
      "id": "d",
-     "text": "Le serveur DNS lui a attribué une adresse de secours"
+     "text": "99"
     }
    ],
    "correct": [
@@ -1409,7 +1409,7 @@
    ],
    "points": 1,
    "domain": "Logique et diagnostic",
-   "explanation": "Sans réponse du serveur DHCP, le poste se donne lui-même une adresse en 169.254.x.x (APIPA). Il faut vérifier le câble ou le Wi-Fi, puis le serveur DHCP."
+   "explanation": "10 possibilités pour le premier chiffre, 10 pour le second : 10 × 10 = 100 codes, de 00 à 99."
   },
   {
    "position": 46,
