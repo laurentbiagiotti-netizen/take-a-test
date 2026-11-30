@@ -31,7 +31,10 @@ async function call(method, path, payload) {
 }
 
 try {
-  const existing = (await call("GET", "/api/v1/tests")).filter((t) => t.title === exam.test.title);
+  // La lecture demande la portée tests:read : sans elle, on crée quand même, sans contrôle de doublon ni relecture
+  let canRead = true, existing = [];
+  try { existing = (await call("GET", "/api/v1/tests")).filter((t) => t.title === exam.test.title); }
+  catch (e) { if (!/ 403 /.test(e.message)) throw e; canRead = false; console.log("Clé sans la portée tests:read : pas de contrôle de doublon ni de relecture après l'envoi."); }
   if (existing.length && !process.argv.includes("--doublon")) {
     console.error(`Une épreuve « ${exam.test.title} » existe déjà (${existing.length}). Rien n'a été créé. Ajoutez --doublon pour en créer une autre.`);
     process.exit(2);
@@ -45,7 +48,9 @@ try {
     console.error(`L'épreuve vide est à supprimer ou à compléter : ${CX_API_URL}/admin/tests/${test.id}/questions`);
     process.exit(1);
   }
-  const back = await call("GET", `/api/v1/tests/${test.id}/questions`);
-  console.log(`${back.length} question(s) enregistrée(s) sur ${exam.questions.length}.`);
+  if (canRead) {
+    const back = await call("GET", `/api/v1/tests/${test.id}/questions`);
+    console.log(`${back.length} question(s) enregistrée(s) sur ${exam.questions.length}.`);
+  } else console.log(`${exam.questions.length} question(s) envoyée(s) et acceptées par la plateforme.`);
   console.log(`À relire puis publier : ${CX_API_URL}/admin/tests/${test.id}/questions`);
 } catch (e) { console.error(e.message); process.exit(1); }
