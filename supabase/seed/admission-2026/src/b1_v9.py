@@ -16,9 +16,10 @@ Q   : même format que b1.py : (énoncé, [4 réponses], "A" ou "A,B,D", domaine
 import json, pathlib
 
 TITLE = "Admission Bachelor 1 Cybersécurité 2026 (QCM v9)"
-DESC = ("Au programme : 50 questions à choix multiples, en cinq parties : réflexes numériques, anglais, "
-        "logique, suivre des instructions, culture numérique. Aucune connaissance technique n'est demandée : "
-        "tout ce qu'il faut savoir est expliqué dans la question. Durée : 50 minutes. Une question à la fois, "
+DESC = ("Au programme : 55 questions à choix multiples. Les 50 premières, en cinq parties (réflexes numériques, "
+        "anglais, logique, suivre des instructions, culture numérique), ne demandent aucune connaissance technique : "
+        "tout ce qu'il faut savoir est expliqué dans la question. Les 5 dernières sont des questions bonus, plus "
+        "difficiles : pas d'inquiétude si vous ne savez pas y répondre. Durée : 55 minutes. Une question à la fois, "
         "sans retour en arrière : une réponse validée est définitive.")
 
 REFLEXES = "Réflexes numériques"
@@ -26,6 +27,8 @@ ANGLAIS = "Anglais"
 LOGIQUE = "Logique et raisonnement"
 ALGO = "Suivre des instructions"
 CULTURE = "Culture numérique"
+BONUS = "Bonus : repérage des pépites"
+B = "Question bonus (plus difficile, pas d'inquiétude si vous ne savez pas).\n\n"
 
 FLECHE = "Dans ces instructions, « x ← 4 » veut dire : on range la valeur 4 dans la case nommée x.\n\n"
 
@@ -300,6 +303,33 @@ RAW = [
 ("Un ordinateur compte en binaire, avec seulement des 0 et des 1. Dans un nombre binaire à 4 chiffres, les positions valent, de gauche à droite : 8, 4, 2 et 1. On additionne les positions où il y a un 1.\n\nExemple : 0101 vaut 4 + 1 = 5.\n\nCombien vaut 1010 ?",
  ["10"], ["12", "8", "1 010"],
  CULTURE, "1010 : il y a un 1 aux positions 8 et 2. 8 + 2 = 10."),
+
+# ---------------------------------------------------------------- 6. Bonus : repérage des pépites (5)
+# Questions de connaissance pure, impossibles à déduire : seul un candidat qui pratique déjà sait répondre.
+# Domaine à part, sans plancher : le jury y lit un score sur 5 pour repérer les profils déjà avancés.
+(B + "À quoi correspond l'adresse IP 127.0.0.1 ?",
+ ["À la machine elle-même (localhost)"],
+ ["À la box Internet de la maison", "Au serveur DNS public de Google", "À l'adresse de diffusion du réseau"],
+ BONUS, "127.0.0.1 est l'adresse de bouclage : elle désigne toujours la machine sur laquelle on se trouve. Elle sert par exemple à tester un site que l'on développe sur son propre ordinateur."),
+
+(B + "Sur quel port un serveur SSH écoute-t-il par défaut ?",
+ ["22"], ["21", "80", "443"],
+ BONUS, "SSH (prise en main à distance en ligne de commande, chiffrée) utilise le port TCP 22. Le port 21 sert à FTP, 80 à HTTP et 443 à HTTPS."),
+
+(B + "Sous Linux, que fait la commande suivante ?\n\nchmod +x script.sh",
+ ["Elle rend le fichier script.sh exécutable"],
+ ["Elle affiche le contenu de script.sh", "Elle change le propriétaire de script.sh", "Elle lance script.sh en administrateur"],
+ BONUS, "chmod modifie les droits d'un fichier. +x ajoute le droit d'exécution : le script peut ensuite être lancé avec ./script.sh."),
+
+(B + "À quoi sert l'outil nmap ?",
+ ["À découvrir les machines d'un réseau et leurs ports ouverts"],
+ ["À capturer et lire le trafic qui passe sur le réseau", "À retrouver un mot de passe à partir de son empreinte", "À chiffrer le contenu d'un disque dur"],
+ BONUS, "nmap est un scanner réseau : il repère les machines actives, les ports ouverts et les services qui y répondent. Capturer le trafic est le rôle de Wireshark, casser des empreintes celui de John the Ripper ou hashcat."),
+
+(B + "Sur la page de connexion d'un site, quelqu'un tape ceci dans le champ identifiant :\n\n' OR 1=1 --\n\nQuelle attaque tente-t-il ?",
+ ["Une injection SQL"],
+ ["Une attaque par force brute", "Une faille XSS", "Un hameçonnage"],
+ BONUS, "L'apostrophe ferme la chaîne prévue par le développeur, OR 1=1 rend la condition toujours vraie et -- met la suite en commentaire : la requête SQL envoyée à la base est détournée."),
 ]
 
 
@@ -334,7 +364,7 @@ def main():
                           "correct": correct, "points": 1, "domain": domain, "explanation": expl})
     exam = {"format": "cybersup-exam", "version": 1,
             "test": {"title": TITLE, "description": DESC, "formation": "Bachelor 1 Cybersécurité",
-                     "duration_minutes": 50, "pass_mark": 25, "domain_floors": FLOORS,
+                     "duration_minutes": 55, "pass_mark": 25, "domain_floors": FLOORS,
                      "invite_only": True, "shuffle_questions": False, "shuffle_options": True},
             "questions": questions}
     (here / "b1-v9.cybersup-exam.json").write_text(json.dumps(exam, ensure_ascii=False, indent=1) + "\n")
