@@ -1,0 +1,1424 @@
+{
+ "format": "cybersup-exam",
+ "version": 1,
+ "test": {
+  "title": "Admission Bachelor 1 Cybersécurité 2026 (QCM v9)",
+  "description": "Au programme : 50 questions à choix multiples, en cinq parties : réflexes numériques, anglais, logique, suivre des instructions, culture numérique. Aucune connaissance technique n'est demandée : tout ce qu'il faut savoir est expliqué dans la question. Durée : 50 minutes. Une question à la fois, sans retour en arrière : une réponse validée est définitive.",
+  "formation": "Bachelor 1 Cybersécurité",
+  "duration_minutes": 50,
+  "pass_mark": 25,
+  "domain_floors": {
+   "Logique et raisonnement": 0.3,
+   "Suivre des instructions": 0.3
+  },
+  "invite_only": true,
+  "shuffle_questions": false,
+  "shuffle_options": true
+ },
+ "questions": [
+  {
+   "type": "mcq_single",
+   "prompt": "Vous trouvez une clé USB dans un couloir de l'école. Que faites-vous ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "La brancher sur votre ordinateur pour retrouver son propriétaire"
+    },
+    {
+     "id": "b",
+     "text": "La remettre à l'accueil ou au service informatique, sans la brancher"
+    },
+    {
+     "id": "c",
+     "text": "L'effacer sur votre ordinateur avant de la garder pour vous"
+    },
+    {
+     "id": "d",
+     "text": "La brancher sur un ordinateur de l'école, mieux protégé que le vôtre"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Réflexes numériques",
+   "explanation": "Une clé USB inconnue peut contenir un programme malveillant qui se lance dès le branchement. On ne la branche nulle part : on la remet à l'accueil ou au service informatique."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Vous recevez un SMS : « Votre colis est bloqué, réglez 1,99 € de frais ici » avec un lien vers laposte-livraison.info. Que faites-vous ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ne pas cliquer et vérifier le suivi sur le site officiel"
+    },
+    {
+     "id": "b",
+     "text": "Payer tout de suite : la somme est faible, le risque aussi"
+    },
+    {
+     "id": "c",
+     "text": "Répondre au SMS pour demander de quel colis il s'agit"
+    },
+    {
+     "id": "d",
+     "text": "Cliquer sur le lien pour voir si le site a l'air sérieux"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Réflexes numériques",
+   "explanation": "C'est une arnaque classique : le lien mène à un faux site qui récupère les coordonnées bancaires. On vérifie toujours le suivi en allant soi-même sur le site ou l'application officielle."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Lequel de ces mots de passe est le plus solide ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Marie2008"
+    },
+    {
+     "id": "b",
+     "text": "Azerty123!"
+    },
+    {
+     "id": "c",
+     "text": "P@ssw0rd"
+    },
+    {
+     "id": "d",
+     "text": "cheval-lampe-orage-violon"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Réflexes numériques",
+   "explanation": "Un mot de passe long, fait de plusieurs mots sans lien entre eux, est bien plus difficile à deviner qu'un mot court avec quelques chiffres ou symboles, même s'il paraît plus simple."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Une application « lampe torche » demande l'accès à vos contacts, à vos SMS et à votre position. Que faites-vous ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Accepter : toutes les applications demandent ces accès à l'installation"
+    },
+    {
+     "id": "b",
+     "text": "Accepter : les applications des magasins officiels sont toujours sûres"
+    },
+    {
+     "id": "c",
+     "text": "Refuser : une lampe n'a pas besoin de ces informations pour fonctionner"
+    },
+    {
+     "id": "d",
+     "text": "Accepter, puis supprimer vos contacts du téléphone par précaution"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Réflexes numériques",
+   "explanation": "Une application ne doit accéder qu'à ce dont elle a besoin. Une lampe torche qui veut lire les contacts et les SMS cherche à collecter des données personnelles."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Pourquoi faut-il installer rapidement les mises à jour de son téléphone ou de son ordinateur ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Elles suppriment les publicités et les applications inutiles"
+    },
+    {
+     "id": "b",
+     "text": "Elles corrigent des failles de sécurité que des pirates peuvent utiliser"
+    },
+    {
+     "id": "c",
+     "text": "Elles libèrent de la place pour installer d'autres applications"
+    },
+    {
+     "id": "d",
+     "text": "Elles sont obligatoires par la loi pour tous les appareils connectés à Internet"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Réflexes numériques",
+   "explanation": "Les mises à jour corrigent des failles découvertes après la sortie de l'appareil. Tant qu'elles ne sont pas installées, ces failles restent utilisables par un attaquant."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Laquelle de ces informations est une donnée personnelle ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Votre adresse e-mail"
+    },
+    {
+     "id": "b",
+     "text": "La température à Paris aujourd'hui"
+    },
+    {
+     "id": "c",
+     "text": "Le prix d'un forfait mobile"
+    },
+    {
+     "id": "d",
+     "text": "Le nombre d'habitants en France"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Réflexes numériques",
+   "explanation": "Une donnée personnelle est une information qui permet d'identifier une personne, directement ou non : nom, adresse e-mail, numéro de téléphone, photo…"
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "À quoi sert la double authentification (un code reçu par SMS ou dans une application, en plus du mot de passe) ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "À se connecter plus vite, sans avoir à retaper son mot de passe à chaque fois"
+    },
+    {
+     "id": "b",
+     "text": "À sauvegarder automatiquement vos données sur votre téléphone"
+    },
+    {
+     "id": "c",
+     "text": "À remplacer l'antivirus en bloquant les programmes dangereux"
+    },
+    {
+     "id": "d",
+     "text": "À bloquer quelqu'un qui a votre mot de passe mais pas votre téléphone"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Réflexes numériques",
+   "explanation": "Avec la double authentification, le mot de passe seul ne suffit plus : il faut aussi le code, que seul le propriétaire du téléphone reçoit."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Vous utilisez le même mot de passe sur tous vos sites. L'un de ces sites se fait voler la liste de ses mots de passe. Quel est le risque ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Aucun : seul le compte de ce site est concerné par le vol"
+    },
+    {
+     "id": "b",
+     "text": "Votre ordinateur est infecté à la prochaine connexion à Internet"
+    },
+    {
+     "id": "c",
+     "text": "Les voleurs essaient ce mot de passe sur vos autres comptes"
+    },
+    {
+     "id": "d",
+     "text": "Ce site prévient les autres, qui changent votre mot de passe"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Réflexes numériques",
+   "explanation": "Les attaquants testent les mots de passe volés sur les autres services (messagerie, réseaux sociaux, banque). Un mot de passe différent par site limite les dégâts à un seul compte."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Un ami vous écrit sur Instagram : « J'ai perdu mon téléphone, tu vas recevoir un code par SMS, tu peux me l'envoyer ? » Que faites-vous ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Envoyer le code : c'est un ami, il n'y a aucune raison de se méfier"
+    },
+    {
+     "id": "b",
+     "text": "Ne rien envoyer et joindre cet ami autrement : son compte est sans doute piraté"
+    },
+    {
+     "id": "c",
+     "text": "Envoyer le code, puis changer votre propre mot de passe juste après, par précaution"
+    },
+    {
+     "id": "d",
+     "text": "Lui demander d'abord son nom de famille, puis envoyer le code"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Réflexes numériques",
+   "explanation": "Ce code sert à prendre le contrôle de VOTRE compte. Le message vient très probablement d'un pirate qui utilise le compte de votre ami. On ne transmet jamais un code reçu par SMS."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Dans un café, deux réseaux Wi-Fi apparaissent : « Cafe_Gratuit » et « Cafe-Gratuit-Free ». Quel est le bon réflexe ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Demander le nom exact au personnel : l'un des deux peut être un faux réseau"
+    },
+    {
+     "id": "b",
+     "text": "Choisir le plus rapide des deux : c'est forcément le vrai réseau du café, mieux équipé"
+    },
+    {
+     "id": "c",
+     "text": "Se connecter à n'importe lequel : les Wi-Fi publics sont tous contrôlés"
+    },
+    {
+     "id": "d",
+     "text": "Se connecter aux deux en même temps pour avoir un meilleur débit"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Réflexes numériques",
+   "explanation": "Un pirate peut créer un réseau au nom ressemblant pour voir passer ce que font les personnes connectées. On vérifie le nom exact auprès du personnel."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Votre écran affiche soudain : « Vos fichiers sont bloqués. Payez 300 € pour les récupérer. » De quoi s'agit-il ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "D'une mise à jour payante du système, à régler pour continuer à utiliser l'ordinateur"
+    },
+    {
+     "id": "b",
+     "text": "D'un antivirus qui a mis vos fichiers à l'abri en attendant le paiement"
+    },
+    {
+     "id": "c",
+     "text": "D'une publicité sans conséquence, qui disparaît au redémarrage"
+    },
+    {
+     "id": "d",
+     "text": "D'un rançongiciel : un programme qui bloque les fichiers contre de l'argent"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Réflexes numériques",
+   "explanation": "Un rançongiciel (ransomware) chiffre les fichiers et exige une rançon. Payer ne garantit rien : la vraie protection, ce sont des sauvegardes régulières."
+  },
+  {
+   "type": "mcq_multi",
+   "prompt": "Cochez les indices qui doivent faire penser à une arnaque dans un mail (3 réponses attendues) :",
+   "options": [
+    {
+     "id": "a",
+     "text": "Une adresse d'expéditeur qui ne correspond pas au site officiel"
+    },
+    {
+     "id": "b",
+     "text": "Une demande de mot de passe ou de coordonnées bancaires"
+    },
+    {
+     "id": "c",
+     "text": "La présence du logo de l'entreprise en haut du message"
+    },
+    {
+     "id": "d",
+     "text": "Une urgence : « sous 24 h, sinon votre compte sera bloqué »"
+    }
+   ],
+   "correct": [
+    "a",
+    "b",
+    "d"
+   ],
+   "points": 1,
+   "domain": "Réflexes numériques",
+   "explanation": "Adresse d'expéditeur douteuse, demande d'informations confidentielles et pression par l'urgence sont les trois signaux classiques. Le logo ne prouve rien : il se copie en deux clics."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Un message affiche : « Access denied. Please contact your administrator. » Que signifie-t-il ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "L'accès est accordé par l'administrateur"
+    },
+    {
+     "id": "b",
+     "text": "L'accès est refusé ; il faut contacter l'administrateur"
+    },
+    {
+     "id": "c",
+     "text": "Le compte de l'administrateur a été supprimé"
+    },
+    {
+     "id": "d",
+     "text": "Il faut redémarrer l'ordinateur pour continuer"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Anglais",
+   "explanation": "« Access denied » : accès refusé. « Please contact your administrator » : veuillez contacter votre administrateur."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Un site affiche : « Your password must contain at least 12 characters. » Que signifie ce message ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Le mot de passe doit contenir au moins 12 caractères"
+    },
+    {
+     "id": "b",
+     "text": "Le mot de passe doit contenir au maximum 12 caractères"
+    },
+    {
+     "id": "c",
+     "text": "Le mot de passe doit contenir exactement 12 caractères"
+    },
+    {
+     "id": "d",
+     "text": "Le mot de passe doit contenir 12 chiffres"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Anglais",
+   "explanation": "« At least » signifie « au moins » : 12 caractères ou plus."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Un message affiche : « The update will be installed when you restart your device. » Que signifie-t-il ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "La mise à jour est déjà installée sur l'appareil"
+    },
+    {
+     "id": "b",
+     "text": "L'appareil va redémarrer tout de suite"
+    },
+    {
+     "id": "c",
+     "text": "La mise à jour a échoué, il faut recommencer"
+    },
+    {
+     "id": "d",
+     "text": "La mise à jour sera installée au redémarrage de l'appareil"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Anglais",
+   "explanation": "« Will be installed » : sera installée. « When you restart your device » : quand vous redémarrerez votre appareil."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Un SMS indique : « Do not share your verification code with anyone, including our staff. » Que faut-il comprendre ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Donner le code uniquement au personnel de l'entreprise"
+    },
+    {
+     "id": "b",
+     "text": "Le personnel de l'entreprise va vous appeler pour vous demander ce code"
+    },
+    {
+     "id": "c",
+     "text": "Ne donner le code à personne, pas même au personnel de l'entreprise"
+    },
+    {
+     "id": "d",
+     "text": "Le code peut être partagé avec les membres de sa famille"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Anglais",
+   "explanation": "« Do not share… with anyone » : ne le partagez avec personne. « Including our staff » : y compris notre personnel."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Le navigateur affiche : « Warning: this file may harm your computer. Keep anyway? » Que signifie ce message ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Le fichier a été supprimé de l'ordinateur ; voulez-vous le restaurer ?"
+    },
+    {
+     "id": "b",
+     "text": "Le fichier pourrait abîmer votre ordinateur ; voulez-vous le garder quand même ?"
+    },
+    {
+     "id": "c",
+     "text": "Le fichier est trop gros pour l'ordinateur ; voulez-vous le compresser ?"
+    },
+    {
+     "id": "d",
+     "text": "Le fichier a été réparé par le navigateur ; voulez-vous l'ouvrir ?"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Anglais",
+   "explanation": "« May harm your computer » : peut endommager votre ordinateur. « Keep anyway? » : le conserver malgré tout ?"
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Quel nombre complète la suite : 5, 10, 20, 40, … ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "80"
+    },
+    {
+     "id": "b",
+     "text": "50"
+    },
+    {
+     "id": "c",
+     "text": "60"
+    },
+    {
+     "id": "d",
+     "text": "45"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Logique et raisonnement",
+   "explanation": "Chaque nombre est le double du précédent : 40 × 2 = 80."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Sur 200 mails reçus, 15 % sont des spams. Combien de spams avez-vous reçus ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "15"
+    },
+    {
+     "id": "b",
+     "text": "20"
+    },
+    {
+     "id": "c",
+     "text": "45"
+    },
+    {
+     "id": "d",
+     "text": "30"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Logique et raisonnement",
+   "explanation": "10 % de 200 = 20 et 5 % de 200 = 10, donc 15 % = 30."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Une sauvegarde de 120 Go est copiée à la vitesse de 2 Go par minute. Combien de temps dure la copie ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "30 minutes"
+    },
+    {
+     "id": "b",
+     "text": "2 heures"
+    },
+    {
+     "id": "c",
+     "text": "1 heure"
+    },
+    {
+     "id": "d",
+     "text": "4 heures"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Logique et raisonnement",
+   "explanation": "120 ÷ 2 = 60 minutes, soit 1 heure."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Léa est arrivée avant Tom. Tom est arrivé avant Inès. Qui est arrivé en dernier ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Tom"
+    },
+    {
+     "id": "b",
+     "text": "Inès"
+    },
+    {
+     "id": "c",
+     "text": "Léa"
+    },
+    {
+     "id": "d",
+     "text": "On ne peut pas savoir"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Logique et raisonnement",
+   "explanation": "L'ordre d'arrivée est Léa, puis Tom, puis Inès. Inès est donc arrivée en dernier."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Il est 22 h 45. Une sauvegarde dure 2 h 30. À quelle heure se termine-t-elle ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "1 h 15"
+    },
+    {
+     "id": "b",
+     "text": "0 h 15"
+    },
+    {
+     "id": "c",
+     "text": "1 h 45"
+    },
+    {
+     "id": "d",
+     "text": "0 h 75"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Logique et raisonnement",
+   "explanation": "22 h 45 + 2 h = 0 h 45, puis + 30 min = 1 h 15."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Un message est codé : chaque lettre est remplacée par son rang dans l'alphabet (A = 1, B = 2, C = 3…). Que signifie 3 1 2 ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "CBA"
+    },
+    {
+     "id": "b",
+     "text": "BAC"
+    },
+    {
+     "id": "c",
+     "text": "ABC"
+    },
+    {
+     "id": "d",
+     "text": "CAB"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Logique et raisonnement",
+   "explanation": "3 = C, 1 = A, 2 = B : le mot est CAB."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Quel nombre complète la suite : 1, 1, 2, 3, 5, 8, … ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "11"
+    },
+    {
+     "id": "b",
+     "text": "12"
+    },
+    {
+     "id": "c",
+     "text": "13"
+    },
+    {
+     "id": "d",
+     "text": "16"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Logique et raisonnement",
+   "explanation": "Chaque nombre est la somme des deux précédents : 5 + 8 = 13."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Un mot est caché dans ce journal : prenez la première lettre de chaque ligne.\n\nPare-feu activé\nAccès refusé\nSession ouverte\nSauvegarde terminée\n\nQuel est le mot caché ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "PARS"
+    },
+    {
+     "id": "b",
+     "text": "PASS"
+    },
+    {
+     "id": "c",
+     "text": "SAPS"
+    },
+    {
+     "id": "d",
+     "text": "PAOS"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Logique et raisonnement",
+   "explanation": "Les premières lettres des quatre lignes donnent P, A, S, S."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Tous les élèves de la classe B ont un badge. Léo n'a pas de badge. Que peut-on en conclure ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Léo n'est pas dans la classe B"
+    },
+    {
+     "id": "b",
+     "text": "Léo est dans la classe B"
+    },
+    {
+     "id": "c",
+     "text": "Léo a perdu son badge"
+    },
+    {
+     "id": "d",
+     "text": "On ne peut rien conclure"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Logique et raisonnement",
+   "explanation": "Si Léo était dans la classe B, il aurait un badge. Il n'en a pas : il n'est donc pas dans la classe B."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Un technicien installe un poste en 15 minutes. Combien de postes trois techniciens installent-ils en 1 heure, au même rythme ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "4"
+    },
+    {
+     "id": "b",
+     "text": "9"
+    },
+    {
+     "id": "c",
+     "text": "45"
+    },
+    {
+     "id": "d",
+     "text": "12"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Logique et raisonnement",
+   "explanation": "Un technicien installe 4 postes en 1 heure (60 ÷ 15). À trois, ils en installent 3 × 4 = 12."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Dans cette grille, chaque ligne et chaque colonne contient une seule fois les symboles #, @ et $.\n\n# @ $\n@ $ #\n$ ? @\n\nQuel symbole remplace le « ? » ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "@"
+    },
+    {
+     "id": "b",
+     "text": "$"
+    },
+    {
+     "id": "c",
+     "text": "#"
+    },
+    {
+     "id": "d",
+     "text": "On ne peut pas savoir"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Logique et raisonnement",
+   "explanation": "La dernière ligne contient déjà $ et @ : il ne manque que #. On vérifie avec la colonne du milieu, qui contient déjà @ et $."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Un cadenas à code a 3 molettes. Chaque molette va de 0 à 9. Combien de codes différents existe-t-il ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "30"
+    },
+    {
+     "id": "b",
+     "text": "1 000"
+    },
+    {
+     "id": "c",
+     "text": "999"
+    },
+    {
+     "id": "d",
+     "text": "100"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Logique et raisonnement",
+   "explanation": "10 choix pour chaque molette : 10 × 10 × 10 = 1 000 codes, de 000 à 999."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Ana, Bilal et Chloé ont chacun trouvé un indice différent : une photo, un mail ou un mot de passe. Ana n'a pas trouvé la photo. Chloé a trouvé le mot de passe. Qui a trouvé le mail ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ana"
+    },
+    {
+     "id": "b",
+     "text": "Bilal"
+    },
+    {
+     "id": "c",
+     "text": "Chloé"
+    },
+    {
+     "id": "d",
+     "text": "On ne peut pas savoir"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Logique et raisonnement",
+   "explanation": "Chloé a le mot de passe. Il reste la photo et le mail : Ana n'a pas la photo, elle a donc le mail, et Bilal a la photo."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Avec le code de César à décalage de 3, chaque lettre est remplacée par celle située 3 rangs plus loin dans l'alphabet (A devient D, B devient E, C devient F…). Comment s'écrit le mot CHAT ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "FKDV"
+    },
+    {
+     "id": "b",
+     "text": "DIBU"
+    },
+    {
+     "id": "c",
+     "text": "ZEXQ"
+    },
+    {
+     "id": "d",
+     "text": "FKDW"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Logique et raisonnement",
+   "explanation": "C devient F, H devient K, A devient D, T devient W : FKDW."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "« Si l'alarme sonne, alors la porte est ouverte. » Vous constatez que la porte est ouverte. Que peut-on en conclure ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "L'alarme sonne"
+    },
+    {
+     "id": "b",
+     "text": "L'alarme ne sonne pas"
+    },
+    {
+     "id": "c",
+     "text": "On ne peut pas savoir si l'alarme sonne"
+    },
+    {
+     "id": "d",
+     "text": "La porte va se refermer"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Logique et raisonnement",
+   "explanation": "La phrase dit ce qui se passe quand l'alarme sonne. Elle ne dit pas que la porte ne s'ouvre que dans ce cas : la porte peut être ouverte pour une autre raison."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Un programme suit ces instructions :\n\nRépéter 3 fois :\n    Afficher « bip »\n\nQu'affiche-t-il ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "bip"
+    },
+    {
+     "id": "b",
+     "text": "bip bip bip"
+    },
+    {
+     "id": "c",
+     "text": "bip 3"
+    },
+    {
+     "id": "d",
+     "text": "3"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Suivre des instructions",
+   "explanation": "L'instruction « Afficher bip » est exécutée trois fois de suite."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Dans un programme, à quoi sert une boucle ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "À répéter plusieurs fois les mêmes instructions"
+    },
+    {
+     "id": "b",
+     "text": "À relier l'ordinateur au réseau Internet de la maison"
+    },
+    {
+     "id": "c",
+     "text": "À garder un mot de passe en mémoire"
+    },
+    {
+     "id": "d",
+     "text": "À afficher une image sur l'écran"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Suivre des instructions",
+   "explanation": "Une boucle répète un bloc d'instructions, un nombre de fois donné ou tant qu'une condition est vraie."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Un programme suit ces instructions :\n\nâge ← 17\nSi âge est supérieur ou égal à 18 alors\n    Afficher « majeur »\nSinon\n    Afficher « mineur »\n\nQu'affiche-t-il ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "majeur"
+    },
+    {
+     "id": "b",
+     "text": "majeur puis mineur"
+    },
+    {
+     "id": "c",
+     "text": "Rien du tout"
+    },
+    {
+     "id": "d",
+     "text": "mineur"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Suivre des instructions",
+   "explanation": "17 n'est pas supérieur ou égal à 18 : la condition est fausse, le programme exécute donc la partie « Sinon »."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Dans ces instructions, « x ← 4 » veut dire : on range la valeur 4 dans la case nommée x.\n\nprix ← 20\nSi prix est supérieur à 15 alors\n    prix ← prix − 5\nAfficher prix\n\nQu'affiche ce programme ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "20"
+    },
+    {
+     "id": "b",
+     "text": "5"
+    },
+    {
+     "id": "c",
+     "text": "15"
+    },
+    {
+     "id": "d",
+     "text": "25"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Suivre des instructions",
+   "explanation": "20 est supérieur à 15 : la condition est vraie, on retire 5. Il reste 15."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Dans ces instructions, « x ← 4 » veut dire : on range la valeur 4 dans la case nommée x.\n\na ← 3\nb ← a + 2\nAfficher a + b\n\nQu'affiche ce programme ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "5"
+    },
+    {
+     "id": "b",
+     "text": "8"
+    },
+    {
+     "id": "c",
+     "text": "3"
+    },
+    {
+     "id": "d",
+     "text": "32"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Suivre des instructions",
+   "explanation": "a vaut 3, b vaut 3 + 2 = 5. Le programme affiche a + b = 3 + 5 = 8."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Un site refuse les mots de passe de moins de 8 caractères. Il suit ces instructions :\n\nSi le mot de passe a 8 caractères ou plus alors\n    Afficher « accepté »\nSinon\n    Afficher « trop court »\n\nVous tapez le mot de passe soleil. Qu'affiche le site ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "trop court"
+    },
+    {
+     "id": "b",
+     "text": "accepté"
+    },
+    {
+     "id": "c",
+     "text": "accepté puis trop court"
+    },
+    {
+     "id": "d",
+     "text": "Rien du tout"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Suivre des instructions",
+   "explanation": "« soleil » compte 6 caractères, moins de 8 : la condition est fausse, le site affiche « trop court »."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Dans un jeu, le score suit ces instructions :\n\nAu départ, score vaut 10.\nÀ chaque réponse fausse, on retire 2 au score.\n\nUn joueur donne 3 réponses fausses. Combien vaut son score ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "6"
+    },
+    {
+     "id": "b",
+     "text": "7"
+    },
+    {
+     "id": "c",
+     "text": "8"
+    },
+    {
+     "id": "d",
+     "text": "4"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Suivre des instructions",
+   "explanation": "3 réponses fausses retirent 3 × 2 = 6 points : 10 − 6 = 4."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Dans ces instructions, « x ← 4 » veut dire : on range la valeur 4 dans la case nommée x.\n\nx ← 4\ny ← x × 2\nx ← y + 1\nAfficher x\n\nQu'affiche ce programme ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "8"
+    },
+    {
+     "id": "b",
+     "text": "5"
+    },
+    {
+     "id": "c",
+     "text": "9"
+    },
+    {
+     "id": "d",
+     "text": "4"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Suivre des instructions",
+   "explanation": "x vaut 4. y vaut 4 × 2 = 8. Puis x reçoit 8 + 1 = 9 : l'ancienne valeur de x est remplacée."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Une porte s'ouvre dans deux cas seulement :\n- la personne a un badge valide ET tape le bon code ;\n- OU la personne est administrateur.\n\nPaul a un badge valide, tape un mauvais code et n'est pas administrateur. Que se passe-t-il ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "La porte s'ouvre"
+    },
+    {
+     "id": "b",
+     "text": "La porte reste fermée"
+    },
+    {
+     "id": "c",
+     "text": "La porte s'ouvre une seule fois"
+    },
+    {
+     "id": "d",
+     "text": "On ne peut pas savoir"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Suivre des instructions",
+   "explanation": "Premier cas : il faut le badge ET le bon code, or le code est faux. Second cas : Paul n'est pas administrateur. Aucun des deux cas n'est rempli."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Dans ces instructions, « x ← 4 » veut dire : on range la valeur 4 dans la case nommée x.\n\ntotal ← 0\nPour i allant de 1 à 4 :\n    total ← total + i\nAfficher total\n\n« Pour i allant de 1 à 4 » veut dire : on exécute la ligne suivante quatre fois, avec i = 1, puis 2, puis 3, puis 4.\n\nQu'affiche ce programme ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "10"
+    },
+    {
+     "id": "b",
+     "text": "4"
+    },
+    {
+     "id": "c",
+     "text": "5"
+    },
+    {
+     "id": "d",
+     "text": "9"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Suivre des instructions",
+   "explanation": "On ajoute successivement 1, 2, 3 et 4 : 0 + 1 + 2 + 3 + 4 = 10."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Quel est le rôle principal d'une box Internet à la maison ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Protéger les ordinateurs de la maison contre tous les virus"
+    },
+    {
+     "id": "b",
+     "text": "Garder une copie des photos de la famille"
+    },
+    {
+     "id": "c",
+     "text": "Rendre les ordinateurs de la maison plus rapides"
+    },
+    {
+     "id": "d",
+     "text": "Relier les appareils de la maison à Internet"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Culture numérique",
+   "explanation": "La box relie le réseau de la maison (Wi-Fi, câble) au réseau de l'opérateur, donc à Internet."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Lequel de ces noms est celui d'un navigateur web (le logiciel qui sert à afficher les sites) ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Gmail"
+    },
+    {
+     "id": "b",
+     "text": "Windows"
+    },
+    {
+     "id": "c",
+     "text": "Firefox"
+    },
+    {
+     "id": "d",
+     "text": "Wikipédia"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Culture numérique",
+   "explanation": "Firefox est un navigateur, comme Chrome, Safari ou Edge. Gmail est une messagerie, Windows un système d'exploitation, Wikipédia un site."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Votre clé USB a 64 Go de place libre. Un film pèse 2 Go. Combien de films peut-elle contenir ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "128"
+    },
+    {
+     "id": "b",
+     "text": "32"
+    },
+    {
+     "id": "c",
+     "text": "62"
+    },
+    {
+     "id": "d",
+     "text": "16"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Culture numérique",
+   "explanation": "64 ÷ 2 = 32 films."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Vos photos sont « dans le cloud ». Où sont-elles réellement enregistrées ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sur des ordinateurs d'une entreprise, accessibles par Internet"
+    },
+    {
+     "id": "b",
+     "text": "Dans les antennes des opérateurs de téléphonie mobile"
+    },
+    {
+     "id": "c",
+     "text": "Uniquement dans la mémoire de votre propre téléphone"
+    },
+    {
+     "id": "d",
+     "text": "Dans des satellites qui tournent autour de la Terre"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Culture numérique",
+   "explanation": "Le « cloud », ce sont des serveurs (de gros ordinateurs) installés dans des centres de données et accessibles par Internet. Les données sont donc chez quelqu'un d'autre."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Une adresse IP joue pour un appareil le même rôle qu'une adresse postale pour une maison. À quoi sert-elle ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "À rendre illisibles les données qui circulent sur le réseau"
+    },
+    {
+     "id": "b",
+     "text": "À mesurer la vitesse de la connexion entre l'appareil et la box"
+    },
+    {
+     "id": "c",
+     "text": "À retenir les sites visités pour les retrouver plus vite ensuite"
+    },
+    {
+     "id": "d",
+     "text": "À identifier l'appareil sur le réseau pour pouvoir lui envoyer des données"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Culture numérique",
+   "explanation": "Comme une adresse postale, l'adresse IP indique à qui remettre les données sur le réseau."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Que signifie le cadenas affiché à côté de l'adresse d'un site web ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Le site est officiel et ne présente aucun danger pour vos données"
+    },
+    {
+     "id": "b",
+     "text": "Le site a été contrôlé et validé par un organisme de l'État avant sa mise en ligne"
+    },
+    {
+     "id": "c",
+     "text": "Les échanges avec le site sont protégés, mais le site peut être une arnaque"
+    },
+    {
+     "id": "d",
+     "text": "Le site ne contient ni publicité ni logiciel espion"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Culture numérique",
+   "explanation": "Le cadenas indique seulement que la connexion est chiffrée : personne ne peut lire ce qui circule. Un site frauduleux peut tout à fait afficher un cadenas."
+  },
+  {
+   "type": "mcq_multi",
+   "prompt": "Cochez ce qui fait partie du matériel d'un ordinateur, c'est-à-dire ce que l'on peut toucher (3 réponses attendues) :",
+   "options": [
+    {
+     "id": "a",
+     "text": "L'écran"
+    },
+    {
+     "id": "b",
+     "text": "Le navigateur web"
+    },
+    {
+     "id": "c",
+     "text": "Le processeur"
+    },
+    {
+     "id": "d",
+     "text": "La mémoire vive"
+    }
+   ],
+   "correct": [
+    "a",
+    "c",
+    "d"
+   ],
+   "points": 1,
+   "domain": "Culture numérique",
+   "explanation": "L'écran, le processeur et la mémoire vive sont des composants physiques. Le navigateur web est un logiciel : un programme, que l'on ne peut pas toucher."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Un ordinateur compte en binaire, avec seulement des 0 et des 1. Dans un nombre binaire à 4 chiffres, les positions valent, de gauche à droite : 8, 4, 2 et 1. On additionne les positions où il y a un 1.\n\nExemple : 0101 vaut 4 + 1 = 5.\n\nCombien vaut 1010 ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "10"
+    },
+    {
+     "id": "b",
+     "text": "12"
+    },
+    {
+     "id": "c",
+     "text": "8"
+    },
+    {
+     "id": "d",
+     "text": "1 010"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Culture numérique",
+   "explanation": "1010 : il y a un 1 aux positions 8 et 2. 8 + 2 = 10."
+  }
+ ]
+}
