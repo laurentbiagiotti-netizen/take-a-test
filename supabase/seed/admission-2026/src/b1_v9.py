@@ -5,7 +5,8 @@ Version « accessible » du QCM B1 : mêmes compétences que la v8 de Dylan, mai
   facile au plus difficile dans chaque partie (seules les réponses sont mélangées) ;
 - aucune connaissance technique exigée : la règle est donnée dans l'énoncé ;
 - chaque question se suffit à elle-même ;
-- plus de code Python, un seul piège « on ne peut pas savoir ».
+- plus de code Python, un seul piège « on ne peut pas savoir » ;
+- en fin d'épreuve, 5 défis à manipuler, hors barème (question.bonus), pour repérer les profils avancés.
 
 Usage : python3 supabase/seed/admission-2026/src/b1_v9.py
 Écrit b1-v9.json (format des sources) et b1-v9.cybersup-exam.json (import plateforme).
@@ -17,19 +18,17 @@ Q   : même format que b1.py : (énoncé, [4 réponses], "A" ou "A,B,D", domaine
 import json, pathlib
 
 TITLE = "Admission Bachelor 1 Cybersécurité 2026 (QCM v9)"
-DESC = ("Au programme : 55 questions à choix multiples. Les 50 premières, en cinq parties (réflexes numériques, "
-        "anglais, logique, suivre des instructions, culture numérique), ne demandent aucune connaissance technique : "
-        "tout ce qu'il faut savoir est expliqué dans la question. Les 5 dernières sont des questions bonus, plus "
-        "difficiles, où vous tapez vous-même la réponse : pas d'inquiétude si vous ne savez pas y répondre. Durée : 55 minutes. Une question à la fois, "
-        "sans retour en arrière : une réponse validée est définitive.")
+DESC = ("Au programme : 50 questions à choix multiples en cinq parties (réflexes numériques, anglais, logique, "
+        "suivre des instructions, culture numérique), puis 5 défis à manipuler. Aucune connaissance technique n'est "
+        "demandée pour les questions : tout ce qu'il faut savoir est expliqué. Les 5 défis de la fin (terminal, message "
+        "codé, robot, réseau, mots de passe) sont hors barème : ils ne comptent pas dans votre note. Durée : 70 minutes. "
+        "Une question à la fois, sans retour en arrière : une réponse validée est définitive.")
 
 REFLEXES = "Réflexes numériques"
 ANGLAIS = "Anglais"
 LOGIQUE = "Logique et raisonnement"
 ALGO = "Suivre des instructions"
 CULTURE = "Culture numérique"
-BONUS = "Bonus : repérage des pépites"
-B = "Question bonus (plus difficile, pas d'inquiétude si vous ne savez pas).\n\n"
 
 FLECHE = "Dans ces instructions, « x ← 4 » veut dire : on range la valeur 4 dans la case nommée x.\n\n"
 
@@ -305,30 +304,6 @@ RAW = [
  ["10"], ["12", "8", "1 010"],
  CULTURE, "1010 : il y a un 1 aux positions 8 et 2. 8 + 2 = 10."),
 
-# ---------------------------------------------------------------- 6. Bonus : repérage des pépites (5)
-# Questions de connaissance pure, à réponse courte saisie au clavier (pas de choix proposés) :
-# impossible de répondre au hasard ou par déduction, seul un candidat qui pratique déjà sait.
-# Format : (énoncé, [réponses acceptées], None, domaine, explication). Casse et espaces en trop ignorés.
-# Domaine à part, sans plancher : le jury y lit un score sur 5 pour repérer les profils déjà avancés.
-(B + "Sur quel port un serveur SSH écoute-t-il par défaut ? Répondez par un nombre.",
- ["22"], None,
- BONUS, "SSH (prise en main à distance en ligne de commande, chiffrée) utilise le port TCP 22."),
-
-(B + "Quelle adresse IP désigne toujours la machine sur laquelle on se trouve (« localhost ») ? Écrivez l'adresse.",
- ["127.0.0.1", "::1"], None,
- BONUS, "127.0.0.1 est l'adresse de bouclage en IPv4 (::1 en IPv6) : elle désigne toujours la machine elle-même."),
-
-(B + "Sous Linux, quel est le nom de la commande qui modifie les droits d'un fichier, par exemple pour le rendre exécutable ? Écrivez seulement le nom de la commande.",
- ["chmod", "chmod +x", "sudo chmod"], None,
- BONUS, "chmod modifie les droits d'un fichier. Par exemple, chmod +x script.sh ajoute le droit d'exécution."),
-
-(B + "Quel est le nom de l'outil en ligne de commande le plus connu pour scanner les ports ouverts d'une machine ? Écrivez seulement son nom.",
- ["nmap", "n-map", "network mapper", "zenmap"], None,
- BONUS, "nmap (Network Mapper) repère les machines actives, les ports ouverts et les services qui y répondent. Zenmap est son interface graphique."),
-
-(B + "Sur la page de connexion d'un site, quelqu'un tape ceci dans le champ identifiant :\n\n' OR 1=1 --\n\nComment s'appelle cette attaque ? Répondez en deux mots.",
- ["injection sql", "sql injection", "injections sql", "une injection sql", "l'injection sql", "injection de sql", "injection sql.", "sqli", "sql injection.", "injection sqli"], None,
- BONUS, "L'apostrophe ferme la chaîne prévue par le développeur, OR 1=1 rend la condition toujours vraie et -- met la suite en commentaire : c'est une injection SQL. Réponses proches à vérifier à la main sur la copie."),
 ]
 
 
@@ -369,9 +344,12 @@ def main():
         questions.append({"type": "mcq_multi" if len(correct) > 1 else "mcq_single", "prompt": prompt,
                           "options": [{"id": k, "text": t} for k, t in zip(ids, opts)],
                           "correct": correct, "points": 1, "domain": domain, "explanation": expl})
+    # 5 défis à manipuler, hors barème (bonus) : générés par scripts/exporter-defis-b1.ts
+    defis = json.loads((pathlib.Path(__file__).resolve().parent / "outils" / "b1-defis.json").read_text())
+    questions += defis
     exam = {"format": "cybersup-exam", "version": 1,
             "test": {"title": TITLE, "description": DESC, "formation": "Bachelor 1 Cybersécurité",
-                     "duration_minutes": 55, "pass_mark": 25, "domain_floors": FLOORS,
+                     "duration_minutes": 70, "pass_mark": 25, "domain_floors": FLOORS,
                      "invite_only": True, "shuffle_questions": False, "shuffle_options": True},
             "questions": questions}
     (here / "b1-v9.cybersup-exam.json").write_text(json.dumps(exam, ensure_ascii=False, indent=1) + "\n")

@@ -24,7 +24,7 @@ export async function writeQuestions(supabase: SupabaseClient, testId: string, q
   const row = (q: Q, i: number) => ({
     test_id: testId, position: i, type: q.type, prompt: q.prompt, options: q.options, points: q.points,
     image_url: q.image_url ?? null, domain: q.domain?.trim() || null, variant_group: q.variant_group?.trim() || null,
-    explanation: q.explanation?.trim() || null, time_limit_s: q.time_limit_s || null,
+    explanation: q.explanation?.trim() || null, time_limit_s: q.time_limit_s || null, bonus: !!q.bonus,
     difficulty: q.difficulty || null, ...(q.origin_id ? { origin_id: q.origin_id } : {}),
   });
   const ids: string[] = [];

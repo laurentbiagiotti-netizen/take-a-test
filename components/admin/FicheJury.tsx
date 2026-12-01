@@ -95,7 +95,7 @@ export default async function FicheJury({ id, bare = false }: { id: string; bare
           <tbody>
             {domains.map((d) => (
               <tr key={d.domain} className="border-t border-line print:border-black/30">
-                <td className="py-1.5 font-medium">{d.domain}</td>
+                <td className="py-1.5 font-medium">{d.domain}{d.bonus && <span className="ml-2 rounded-md bg-[#f08a3e]/[0.14] px-1.5 py-0.5 text-[11px] font-medium text-[#a64a12] print:border print:border-black/40 print:bg-white print:text-black">hors barème</span>}</td>
                 <td className="tabular-nums">{d.score} / {d.max}</td>
                 <td>
                   <div className="flex items-center gap-2">

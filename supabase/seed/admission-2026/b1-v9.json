@@ -1,6 +1,6 @@
 {
  "title": "Admission Bachelor 1 Cybersécurité 2026 (QCM v9)",
- "description": "Au programme : 55 questions à choix multiples. Les 50 premières, en cinq parties (réflexes numériques, anglais, logique, suivre des instructions, culture numérique), ne demandent aucune connaissance technique : tout ce qu'il faut savoir est expliqué dans la question. Les 5 dernières sont des questions bonus, plus difficiles, où vous tapez vous-même la réponse : pas d'inquiétude si vous ne savez pas y répondre. Durée : 55 minutes. Une question à la fois, sans retour en arrière : une réponse validée est définitive.",
+ "description": "Au programme : 50 questions à choix multiples en cinq parties (réflexes numériques, anglais, logique, suivre des instructions, culture numérique), puis 5 défis à manipuler. Aucune connaissance technique n'est demandée pour les questions : tout ce qu'il faut savoir est expliqué. Les 5 défis de la fin (terminal, message codé, robot, réseau, mots de passe) sont hors barème : ils ne comptent pas dans votre note. Durée : 70 minutes. Une question à la fois, sans retour en arrière : une réponse validée est définitive.",
  "questions": [
   {
    "position": 1,
@@ -1458,103 +1458,154 @@
   },
   {
    "position": 51,
-   "type": "short_answer",
-   "prompt": "Question bonus (plus difficile, pas d'inquiétude si vous ne savez pas).\n\nSur quel port un serveur SSH écoute-t-il par défaut ? Répondez par un nombre.",
-   "options": {
-    "placeholder": "Votre réponse"
-   },
-   "correct": {
-    "answers": [
-     "22"
-    ],
-    "case_sensitive": false
+   "type": "terminal",
+   "prompt": "Défi bonus, hors barème : il ne compte pas dans votre note. Essayez, sans inquiétude si vous n'y arrivez pas.\n\nUn code secret est caché dans ce terminal Linux. Trouvez-le et recopiez-le.",
+   "options": null,
+   "correct": null,
+   "terminal": {
+    "scenario": {
+     "user": "explorateur",
+     "hostname": "cybersup-lab",
+     "home": "/home/explorateur",
+     "motd": "Terminal Linux. Un code secret, qui commence par CYBER{, est caché quelque part dans ce compte. Trouvez-le et recopiez-le dans la case sous le terminal.",
+     "files": {
+      "/home/explorateur/LISEZMOI.txt": "Un agent a caché un code secret dans ce compte. Cette fois, aucun mode d'emploi : à vous de fouiller.\n",
+      "/home/explorateur/coffre/etagere/carton.txt": "Rien ici.\n",
+      "/home/explorateur/coffre/notes.txt": "L'étagère n'est pas aussi vide qu'elle en a l'air.\n",
+      "/home/explorateur/coffre/etagere/.boite_noire/code.txt": "Bravo ! Le code est : CYBER{p3p1t3_d3t3ct33}\n",
+      "/home/explorateur/documents/todo.txt": "Penser à changer le mot de passe du wifi.\n"
+     },
+     "objectives": []
+    },
+    "flag": "CYBER{p3p1t3_d3t3ct33}"
    },
    "points": 1,
-   "domain": "Bonus : repérage des pépites",
-   "explanation": "SSH (prise en main à distance en ligne de commande, chiffrée) utilise le port TCP 22."
+   "domain": "Défis bonus (hors barème)",
+   "bonus": true,
+   "explanation": "Défi hors barème : sert seulement à repérer les candidats qui pratiquent déjà. Le résultat se lit dans le domaine « Défis bonus (hors barème) »."
   },
   {
    "position": 52,
-   "type": "short_answer",
-   "prompt": "Question bonus (plus difficile, pas d'inquiétude si vous ne savez pas).\n\nQuelle adresse IP désigne toujours la machine sur laquelle on se trouve (« localhost ») ? Écrivez l'adresse.",
+   "type": "decode",
+   "prompt": "Défi bonus, hors barème : il ne compte pas dans votre note. Essayez, sans inquiétude si vous n'y arrivez pas.\n\nCe message a été intercepté sur le réseau de l'école. Il cache un code. Construisez la recette qui le décode, puis recopiez le code.",
    "options": {
-    "placeholder": "Votre réponse"
+    "input": "UExPUkV7cTNwMHE0dDNfZTNoZmYxfQ==",
+    "help": true
    },
    "correct": {
     "answers": [
-     "127.0.0.1",
-     "::1"
+     "CYBER{d3c0d4g3_r3uss1}"
     ],
-    "case_sensitive": false
+    "case_sensitive": true,
+    "recipe": [
+     {
+      "op": "from_base64"
+     },
+     {
+      "op": "rot13"
+     }
+    ]
    },
    "points": 1,
-   "domain": "Bonus : repérage des pépites",
-   "explanation": "127.0.0.1 est l'adresse de bouclage en IPv4 (::1 en IPv6) : elle désigne toujours la machine elle-même."
+   "domain": "Défis bonus (hors barème)",
+   "bonus": true,
+   "explanation": "Défi hors barème : sert seulement à repérer les candidats qui pratiquent déjà. Le résultat se lit dans le domaine « Défis bonus (hors barème) »."
   },
   {
    "position": 53,
-   "type": "short_answer",
-   "prompt": "Question bonus (plus difficile, pas d'inquiétude si vous ne savez pas).\n\nSous Linux, quel est le nom de la commande qui modifie les droits d'un fichier, par exemple pour le rendre exécutable ? Écrivez seulement le nom de la commande.",
+   "type": "robot",
+   "prompt": "Défi bonus, hors barème : il ne compte pas dans votre note. Essayez, sans inquiétude si vous n'y arrivez pas.\n\nLe robot doit allumer toutes les lampes (cases jaunes). Composez son programme avec les boutons, puis lancez-le. La case P1 est une petite routine que vous pouvez appeler plusieurs fois : elle évite de tout réécrire.",
    "options": {
-    "placeholder": "Votre réponse"
-   },
-   "correct": {
-    "answers": [
-     "chmod",
-     "chmod +x",
-     "sudo chmod"
+    "levels": [
+     {
+      "map": "..L.L",
+      "start": [
+       0,
+       0
+      ],
+      "dir": 1,
+      "main": 8,
+      "p1": 0
+     },
+     {
+      "map": "L..L\n.##.\n.##.\nL..L",
+      "start": [
+       0,
+       0
+      ],
+      "dir": 1,
+      "main": 5,
+      "p1": 5
+     },
+     {
+      "map": "L.###\n#L.##\n##L.#\n###L#",
+      "start": [
+       0,
+       0
+      ],
+      "dir": 1,
+      "main": 5,
+      "p1": 5
+     }
     ],
-    "case_sensitive": false
+    "help": true
    },
+   "correct": null,
    "points": 1,
-   "domain": "Bonus : repérage des pépites",
-   "explanation": "chmod modifie les droits d'un fichier. Par exemple, chmod +x script.sh ajoute le droit d'exécution."
+   "domain": "Défis bonus (hors barème)",
+   "bonus": true,
+   "explanation": "Défi hors barème : sert seulement à repérer les candidats qui pratiquent déjà. Le résultat se lit dans le domaine « Défis bonus (hors barème) »."
   },
   {
    "position": 54,
-   "type": "short_answer",
-   "prompt": "Question bonus (plus difficile, pas d'inquiétude si vous ne savez pas).\n\nQuel est le nom de l'outil en ligne de commande le plus connu pour scanner les ports ouverts d'une machine ? Écrivez seulement son nom.",
+   "type": "netpuzzle",
+   "prompt": "Défi bonus, hors barème : il ne compte pas dans votre note. Essayez, sans inquiétude si vous n'y arrivez pas.\n\nLe carré au centre est un serveur, les petits écrans sont des ordinateurs. Cliquez sur une case pour la faire tourner, jusqu'à ce que tous les ordinateurs soient reliés au serveur, sans câble qui part dans le vide.",
    "options": {
-    "placeholder": "Votre réponse"
+    "w": 6,
+    "h": 6,
+    "help": true
    },
-   "correct": {
-    "answers": [
-     "nmap",
-     "n-map",
-     "network mapper",
-     "zenmap"
-    ],
-    "case_sensitive": false
-   },
+   "correct": null,
    "points": 1,
-   "domain": "Bonus : repérage des pépites",
-   "explanation": "nmap (Network Mapper) repère les machines actives, les ports ouverts et les services qui y répondent. Zenmap est son interface graphique."
+   "domain": "Défis bonus (hors barème)",
+   "bonus": true,
+   "explanation": "Défi hors barème : sert seulement à repérer les candidats qui pratiquent déjà. Le résultat se lit dans le domaine « Défis bonus (hors barème) »."
   },
   {
    "position": 55,
-   "type": "short_answer",
-   "prompt": "Question bonus (plus difficile, pas d'inquiétude si vous ne savez pas).\n\nSur la page de connexion d'un site, quelqu'un tape ceci dans le champ identifiant :\n\n' OR 1=1 --\n\nComment s'appelle cette attaque ? Répondez en deux mots.",
+   "type": "password",
+   "prompt": "Défi bonus, hors barème : il ne compte pas dans votre note. Essayez, sans inquiétude si vous n'y arrivez pas.\n\nUn pirate essaie d'abord les mots de passe les plus courants, puis des mots du dictionnaire avec de petites variantes. Classez ces mots de passe, du plus vite deviné (en haut) au plus difficile à deviner (en bas).",
    "options": {
-    "placeholder": "Votre réponse"
+    "mode": "rank",
+    "help": true,
+    "items": [
+     {
+      "id": "p1",
+      "text": "azerty123"
+     },
+     {
+      "id": "p2",
+      "text": "P@ssw0rd2024"
+     },
+     {
+      "id": "p3",
+      "text": "Marseille13!"
+     },
+     {
+      "id": "p4",
+      "text": "tortue-velo-nuage-47"
+     },
+     {
+      "id": "p5",
+      "text": "j7#Qx!r9Lw2$"
+     }
+    ]
    },
-   "correct": {
-    "answers": [
-     "injection sql",
-     "sql injection",
-     "injections sql",
-     "une injection sql",
-     "l'injection sql",
-     "injection de sql",
-     "injection sql.",
-     "sqli",
-     "sql injection.",
-     "injection sqli"
-    ],
-    "case_sensitive": false
-   },
+   "correct": null,
    "points": 1,
-   "domain": "Bonus : repérage des pépites",
-   "explanation": "L'apostrophe ferme la chaîne prévue par le développeur, OR 1=1 rend la condition toujours vraie et -- met la suite en commentaire : c'est une injection SQL. Réponses proches à vérifier à la main sur la copie."
+   "domain": "Défis bonus (hors barème)",
+   "bonus": true,
+   "explanation": "Défi hors barème : sert seulement à repérer les candidats qui pratiquent déjà. Le résultat se lit dans le domaine « Défis bonus (hors barème) »."
   }
  ]
 }

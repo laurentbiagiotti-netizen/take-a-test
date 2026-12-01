@@ -31,7 +31,7 @@ type Question = {
   prompt: string; options: Option[] | any; correct: string[] | any;
   points: number; image_url?: string | null;
   domain?: string | null; variant_group?: string | null;
-  explanation?: string | null; time_limit_s?: number | null;
+  explanation?: string | null; time_limit_s?: number | null; bonus?: boolean;
   terminal?: { scenario: string; flag: string } | null;
   external?: ExternalDraft | null;
   difficulty?: string | null;
@@ -274,7 +274,7 @@ export default function EditTest() {
   ].filter(Boolean);
   const move = (from: number, to: number) => { if (from === to) return; setQuestions((qs) => { const n = [...qs]; const [x] = n.splice(from, 1); n.splice(to, 0, x); return n; }); setOpenQ(new Set()); };
   const canDrag = !locked && !qFilter.trim() && !qType;
-  const totalPts = questions.reduce((s, q) => s + (Number(q.points) || 0), 0);
+  const totalPts = questions.reduce((s, q) => s + (q.bonus ? 0 : Number(q.points) || 0), 0);
   const DIFF: Record<string, string> = { facile: "bg-[#2fa862]/[0.12] text-[#1f7a44]", moyen: "bg-[#5561c9]/[0.12] text-navy", difficile: "bg-[#c23b17]/10 text-[#b3361a]" };
 
   return (
@@ -589,6 +589,7 @@ export default function EditTest() {
                       <span className="ml-auto flex shrink-0 items-center gap-2 text-xs text-muted">
                         {q.domain && <span className="hidden rounded-md bg-fg/[0.06] px-2 py-0.5 md:inline">{q.domain}</span>}
                         {q.difficulty && <span className={`hidden rounded-md px-2 py-0.5 sm:inline ${DIFF[q.difficulty]}`}>{q.difficulty}</span>}
+                        {q.bonus && <span className="rounded-md bg-[#f08a3e]/[0.14] px-2 py-0.5 font-medium text-[#a64a12]" title="Corrigée et visible de l'équipe, mais jamais comptée dans la note">hors barème</span>}
                         <span className="tabular-nums">{q.points} pt{q.points > 1 ? "s" : ""}</span>
                         {err && <span className="font-medium text-[#b3361a]" title={err}>à compléter</span>}
                         <span aria-hidden className={`text-base transition-transform ${isOpen ? "rotate-90" : ""}`}>›</span>
@@ -631,6 +632,12 @@ export default function EditTest() {
                   const n = parseInt(e.target.value.replace(/\D/g, ""), 10);
                   setQuestions((arr) => arr.map((x, k) => k === i ? { ...x, time_limit_s: Number.isFinite(n) ? Math.min(3600, n) : null } : x));
                 }} />
+              </label>
+              <label className="flex items-center gap-2 sm:col-span-6" title="La question est corrigée et son résultat est visible de l'équipe, mais elle ne compte ni dans la note ni dans le total. Utile pour repérer les profils avancés.">
+                <input type="checkbox" checked={!!q.bonus} onChange={(e) => {
+                  const v = e.target.checked; setQuestions((arr) => arr.map((x, k) => k === i ? { ...x, bonus: v } : x));
+                }} />
+                Hors barème (question bonus : corrigée, mais jamais comptée dans la note)
               </label>
               <label className="sm:col-span-6">Explication (équipe et fiche de correction, jamais le candidat)
                 <input className="input mt-1" maxLength={5000} value={q.explanation || ""} onChange={(e) => {

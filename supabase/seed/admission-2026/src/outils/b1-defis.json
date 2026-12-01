@@ -1,0 +1,148 @@
+[
+ {
+  "type": "terminal",
+  "prompt": "Défi bonus, hors barème : il ne compte pas dans votre note. Essayez, sans inquiétude si vous n'y arrivez pas.\n\nUn code secret est caché dans ce terminal Linux. Trouvez-le et recopiez-le.",
+  "options": null,
+  "correct": null,
+  "terminal": {
+   "scenario": {
+    "user": "explorateur",
+    "hostname": "cybersup-lab",
+    "home": "/home/explorateur",
+    "motd": "Terminal Linux. Un code secret, qui commence par CYBER{, est caché quelque part dans ce compte. Trouvez-le et recopiez-le dans la case sous le terminal.",
+    "files": {
+     "/home/explorateur/LISEZMOI.txt": "Un agent a caché un code secret dans ce compte. Cette fois, aucun mode d'emploi : à vous de fouiller.\n",
+     "/home/explorateur/coffre/etagere/carton.txt": "Rien ici.\n",
+     "/home/explorateur/coffre/notes.txt": "L'étagère n'est pas aussi vide qu'elle en a l'air.\n",
+     "/home/explorateur/coffre/etagere/.boite_noire/code.txt": "Bravo ! Le code est : CYBER{p3p1t3_d3t3ct33}\n",
+     "/home/explorateur/documents/todo.txt": "Penser à changer le mot de passe du wifi.\n"
+    },
+    "objectives": []
+   },
+   "flag": "CYBER{p3p1t3_d3t3ct33}"
+  },
+  "points": 1,
+  "domain": "Défis bonus (hors barème)",
+  "bonus": true,
+  "explanation": "Défi hors barème : sert seulement à repérer les candidats qui pratiquent déjà. Le résultat se lit dans le domaine « Défis bonus (hors barème) »."
+ },
+ {
+  "type": "decode",
+  "prompt": "Défi bonus, hors barème : il ne compte pas dans votre note. Essayez, sans inquiétude si vous n'y arrivez pas.\n\nCe message a été intercepté sur le réseau de l'école. Il cache un code. Construisez la recette qui le décode, puis recopiez le code.",
+  "options": {
+   "input": "UExPUkV7cTNwMHE0dDNfZTNoZmYxfQ==",
+   "help": true
+  },
+  "correct": {
+   "answers": [
+    "CYBER{d3c0d4g3_r3uss1}"
+   ],
+   "case_sensitive": true,
+   "recipe": [
+    {
+     "op": "from_base64"
+    },
+    {
+     "op": "rot13"
+    }
+   ]
+  },
+  "points": 1,
+  "domain": "Défis bonus (hors barème)",
+  "bonus": true,
+  "explanation": "Défi hors barème : sert seulement à repérer les candidats qui pratiquent déjà. Le résultat se lit dans le domaine « Défis bonus (hors barème) »."
+ },
+ {
+  "type": "robot",
+  "prompt": "Défi bonus, hors barème : il ne compte pas dans votre note. Essayez, sans inquiétude si vous n'y arrivez pas.\n\nLe robot doit allumer toutes les lampes (cases jaunes). Composez son programme avec les boutons, puis lancez-le. La case P1 est une petite routine que vous pouvez appeler plusieurs fois : elle évite de tout réécrire.",
+  "options": {
+   "levels": [
+    {
+     "map": "..L.L",
+     "start": [
+      0,
+      0
+     ],
+     "dir": 1,
+     "main": 8,
+     "p1": 0
+    },
+    {
+     "map": "L..L\n.##.\n.##.\nL..L",
+     "start": [
+      0,
+      0
+     ],
+     "dir": 1,
+     "main": 5,
+     "p1": 5
+    },
+    {
+     "map": "L.###\n#L.##\n##L.#\n###L#",
+     "start": [
+      0,
+      0
+     ],
+     "dir": 1,
+     "main": 5,
+     "p1": 5
+    }
+   ],
+   "help": true
+  },
+  "correct": null,
+  "points": 1,
+  "domain": "Défis bonus (hors barème)",
+  "bonus": true,
+  "explanation": "Défi hors barème : sert seulement à repérer les candidats qui pratiquent déjà. Le résultat se lit dans le domaine « Défis bonus (hors barème) »."
+ },
+ {
+  "type": "netpuzzle",
+  "prompt": "Défi bonus, hors barème : il ne compte pas dans votre note. Essayez, sans inquiétude si vous n'y arrivez pas.\n\nLe carré au centre est un serveur, les petits écrans sont des ordinateurs. Cliquez sur une case pour la faire tourner, jusqu'à ce que tous les ordinateurs soient reliés au serveur, sans câble qui part dans le vide.",
+  "options": {
+   "w": 6,
+   "h": 6,
+   "help": true
+  },
+  "correct": null,
+  "points": 1,
+  "domain": "Défis bonus (hors barème)",
+  "bonus": true,
+  "explanation": "Défi hors barème : sert seulement à repérer les candidats qui pratiquent déjà. Le résultat se lit dans le domaine « Défis bonus (hors barème) »."
+ },
+ {
+  "type": "password",
+  "prompt": "Défi bonus, hors barème : il ne compte pas dans votre note. Essayez, sans inquiétude si vous n'y arrivez pas.\n\nUn pirate essaie d'abord les mots de passe les plus courants, puis des mots du dictionnaire avec de petites variantes. Classez ces mots de passe, du plus vite deviné (en haut) au plus difficile à deviner (en bas).",
+  "options": {
+   "mode": "rank",
+   "help": true,
+   "items": [
+    {
+     "id": "p1",
+     "text": "azerty123"
+    },
+    {
+     "id": "p2",
+     "text": "P@ssw0rd2024"
+    },
+    {
+     "id": "p3",
+     "text": "Marseille13!"
+    },
+    {
+     "id": "p4",
+     "text": "tortue-velo-nuage-47"
+    },
+    {
+     "id": "p5",
+     "text": "j7#Qx!r9Lw2$"
+    }
+   ]
+  },
+  "correct": null,
+  "points": 1,
+  "domain": "Défis bonus (hors barème)",
+  "bonus": true,
+  "explanation": "Défi hors barème : sert seulement à repérer les candidats qui pratiquent déjà. Le résultat se lit dans le domaine « Défis bonus (hors barème) »."
+ }
+]

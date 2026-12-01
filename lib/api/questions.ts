@@ -49,7 +49,7 @@ export function build(testId: string, input: any[], start: number) {
     rows.push({
       id: qid, test_id: testId, position: start + i, type: q.type, prompt: q.prompt, points,
       image_url: str(q.image_url, 2000), options,
-      domain: str(q.domain, 100), variant_group: str(q.variant_group, 100), explanation: str(q.explanation, 5000), time_limit_s: tl,
+      domain: str(q.domain, 100), variant_group: str(q.variant_group, 100), explanation: str(q.explanation, 5000), time_limit_s: tl, bonus: q.bonus === true,
     });
   }
   return { rows, keyRows, termRows, extRows };

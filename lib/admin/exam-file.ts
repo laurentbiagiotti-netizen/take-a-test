@@ -27,7 +27,7 @@ export type ExternalDraft = { tool: string; label: string; time_limit_min: strin
 export type DraftQuestion = {
   type: string; prompt: string; options: any; correct: any; points: number;
   image_url?: string | null; domain?: string | null; variant_group?: string | null;
-  explanation?: string | null; time_limit_s?: number | null;
+  explanation?: string | null; time_limit_s?: number | null; bonus?: boolean;
   terminal?: { scenario: string; flag: string } | null;
   external?: ExternalDraft | null;
 };
@@ -37,7 +37,7 @@ export type FileQuestion = {
   level?: string | null;
   type: string; prompt: string; options?: any; correct?: any; points?: number;
   image_url?: string | null; domain?: string | null; variant_group?: string | null;
-  explanation?: string | null; time_limit_s?: number | null;
+  explanation?: string | null; time_limit_s?: number | null; bonus?: boolean;
   terminal?: { scenario: any; flag?: string | null } | null;
   external?: { tool: string; label?: string | null; time_limit_s?: number | null; scenario?: any; answer_key?: any } | null;
 };
@@ -61,6 +61,7 @@ export function toFileQuestion(q: DraftQuestion): FileQuestion {
     domain: q.domain || null, variant_group: q.variant_group || null, explanation: q.explanation || null,
     time_limit_s: q.time_limit_s || null, image_url: q.image_url || null,
   };
+  if (q.bonus) out.bonus = true;
   if (q.type === "terminal" && q.terminal) out.terminal = { scenario: jsonOr(q.terminal.scenario, {}), flag: q.terminal.flag?.trim() || null };
   if (q.type === "external" && q.external) {
     const m = parseInt(q.external.time_limit_min, 10);
@@ -77,7 +78,7 @@ export function toDraftQuestion(f: FileQuestion): DraftQuestion {
   return {
     type: f.type, prompt: f.prompt, options: f.options ?? null, correct: f.correct ?? null, points: Number(f.points ?? 1),
     image_url: f.image_url ?? null, domain: f.domain ?? null, variant_group: f.variant_group ?? null,
-    explanation: f.explanation ?? null, time_limit_s: f.time_limit_s ?? null,
+    explanation: f.explanation ?? null, time_limit_s: f.time_limit_s ?? null, bonus: f.bonus === true,
     terminal: f.type === "terminal" ? { scenario: JSON.stringify(f.terminal?.scenario ?? { files: {} }, null, 2), flag: f.terminal?.flag || "" } : null,
     external: f.type === "external" && f.external ? {
       tool: f.external.tool, label: f.external.label || "",

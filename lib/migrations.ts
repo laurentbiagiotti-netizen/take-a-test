@@ -5,4 +5,5 @@
 export const EXPECTED_MIGRATIONS = [
   "2026-11-17-sans-scan-piece.sql", "2026-11-17-banque-questions.sql", "2026-11-23-plateforme-v2.sql",
   "2026-11-23-mails-agenda.sql", "2026-11-23-creneaux.sql", "2026-11-23-agenda-hubspot.sql", "2026-11-23-suivi.sql",
+  "2026-12-01-hors-bareme.sql",
 ];

@@ -116,6 +116,8 @@ create table questions (
   variant_group text check (variant_group is null or length(variant_group) <= 100),
   -- Explication de la bonne réponse (équipe et fiche de correction, jamais le candidat)
   explanation text check (explanation is null or length(explanation) <= 5000),
+  -- Question hors barème : corrigée et visible de l'équipe, jamais comptée dans la note ni le total
+  bonus boolean not null default false,
   -- Temps propre à la question quand l'épreuve est chronométrée question par question
   time_limit_s int check (time_limit_s is null or time_limit_s between 5 and 3600)
 );
@@ -815,7 +817,7 @@ begin
   select partial_points into v_partial from tests where id = a.test_id;
 
   for r in
-    select q.id as qid, q.type, q.points, q.options, an.id as aid, an.response, an.auto_score, k.correct, qt.flag,
+    select q.id as qid, q.type, q.points, q.bonus, q.options, an.id as aid, an.response, an.auto_score, k.correct, qt.flag,
            jsonb_array_length(coalesce(qt.scenario->'objectives', '[]'::jsonb)) as n_obj, ts.done_ids,
            es.score_ratio, es.id as esid
     from questions q
@@ -826,7 +828,7 @@ begin
     left join external_sessions es on es.attempt_id = p_attempt and es.question_id = q.id
     where q.id = any(coalesce(a.question_order, '{}'))
   loop
-    v_max := v_max + r.points;
+    if not r.bonus then v_max := v_max + r.points; end if;
     continue when r.type = 'long_text';
     if r.type in ('sql', 'password', 'blocks', 'subnet', 'netpuzzle', 'sokoban', 'robot', 'adsim', 'tickets', 'feed', 'evtx', 'bash', 'sim') then
       -- Noté par le serveur à l'enregistrement de la réponse (jamais par le navigateur)
@@ -850,7 +852,7 @@ begin
     elsif r.aid is not null then
       update answers set score = s where id = r.aid;
     end if;
-    v_total := v_total + s;
+    if not r.bonus then v_total := v_total + s; end if;
   end loop;
 
   update attempts set status = p_status, submitted_at = now(), score = v_total,
@@ -1952,7 +1954,8 @@ begin
     raise exception 'score_out_of_range' using errcode = 'P0001';
   end if;
   update answers set score = p_score, feedback = left(p_feedback, 5000), graded_by = p_actor where id = an.id;
-  select coalesce(sum(score), 0) into v_total from answers where attempt_id = an.attempt_id;
+  select coalesce(sum(x.score), 0) into v_total from answers x join questions xq on xq.id = x.question_id
+   where x.attempt_id = an.attempt_id and not xq.bonus;
   update attempts set score = v_total where id = an.attempt_id and status in ('submitted', 'terminated', 'expired');
   perform _log(an.attempt_id, 'graded', 'info',
                jsonb_build_object('by', p_actor, 'question', q.id, 'score', p_score), null);
@@ -2034,7 +2037,10 @@ begin
   if a.id is null then return null; end if;
   select * into t from tests where id = a.test_id;
   with d as (
-    select coalesce(q.domain, 'Général') as domain, sum(q.points) as max, sum(coalesce(an.score, 0)) as score
+    select coalesce(q.domain, 'Général') as domain, sum(q.points) as max, sum(coalesce(an.score, 0)) as score,
+           bool_and(q.bonus) as bonus,
+           coalesce(sum(q.points) filter (where not q.bonus), 0) as max_c,
+           coalesce(sum(coalesce(an.score, 0)) filter (where not q.bonus), 0) as score_c
     from questions q
     left join answers an on an.question_id = q.id and an.attempt_id = a.id
     where q.id = any(coalesce(a.question_order, '{}'))
@@ -2045,9 +2051,9 @@ begin
     from d
   )
   select coalesce(jsonb_agg(jsonb_build_object('domain', domain, 'score', score, 'max', max, 'ratio', ratio,
-           'floor', floor, 'below', floor is not null and ratio is not null and ratio < floor) order by domain), '[]'::jsonb),
+           'bonus', bonus, 'floor', floor, 'below', floor is not null and ratio is not null and ratio < floor) order by domain), '[]'::jsonb),
          coalesce(jsonb_agg(domain order by domain) filter (where floor is not null and ratio is not null and ratio < floor), '[]'::jsonb),
-         sum(score), sum(max)
+         sum(score_c), sum(max_c)
     into v_domains, v_below, v_score, v_max from f;
   -- Réponse rédigée pas encore corrigée : rien n'est décidé tant qu'une personne ne l'a pas notée.
   select exists (select 1 from answers an join questions q on q.id = an.question_id
