@@ -1,0 +1,1425 @@
+{
+ "format": "cybersup-exam",
+ "version": 1,
+ "test": {
+  "title": "Admission Mastère 2 Cybersécurité 2026",
+  "description": "Au programme : 50 questions à choix multiples (une ou plusieurs bonnes réponses) sur le programme de première année de Mastère : SOC et détection, tests d'intrusion, renseignement sur la menace et OSINT, forensic et cloud, architecture, IoT et réglementation. Durée : 50 minutes. Une question à la fois, sans retour en arrière : une réponse validée est définitive.",
+  "formation": "Mastère 2 Cybersécurité",
+  "duration_minutes": 50,
+  "pass_mark": 25,
+  "domain_floors": {
+   "SOC et détection": 0.3,
+   "Tests d'intrusion": 0.3,
+   "CTI et OSINT": 0.3,
+   "Forensic et cloud": 0.3,
+   "Architecture, IoT et réglementation": 0.3
+  },
+  "invite_only": true,
+  "shuffle_questions": true,
+  "shuffle_options": true
+ },
+ "questions": [
+  {
+   "type": "mcq_single",
+   "prompt": "Une règle du SIEM se déclenche quand une même adresse IP produit 10 échecs d'authentification, puis une réussite, en moins de 5 minutes. Que cherche-t-elle à détecter ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Un utilisateur qui change de mot de passe après son expiration"
+    },
+    {
+     "id": "b",
+     "text": "Une attaque par force brute qui a fini par réussir"
+    },
+    {
+     "id": "c",
+     "text": "Une panne du contrôleur de domaine"
+    },
+    {
+     "id": "d",
+     "text": "Un balayage de ports sur le serveur"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "SOC et détection",
+   "explanation": "La séquence « nombreux échecs puis succès depuis la même source » est la signature d'un mot de passe deviné. C'est le succès final qui rend l'alerte prioritaire."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Sur un contrôleur de domaine, vous voyez des centaines d'événements 4625 pour le compte svc-backup, suivis d'un événement 4624. Que décrivent ces deux identifiants ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "4625 : échec d'ouverture de session ; 4624 : ouverture de session réussie"
+    },
+    {
+     "id": "b",
+     "text": "4625 : compte verrouillé ; 4624 : compte déverrouillé"
+    },
+    {
+     "id": "c",
+     "text": "4625 : création de compte ; 4624 : suppression de compte"
+    },
+    {
+     "id": "d",
+     "text": "4625 : ouverture de session réussie ; 4624 : fermeture de session par l'utilisateur"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "SOC et détection",
+   "explanation": "4625 trace un échec d'authentification, 4624 une ouverture de session réussie. Le verrouillage de compte correspond à l'événement 4740."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Quelle est la différence essentielle entre un antivirus classique et un EDR ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "L'EDR ne fonctionne que sur les serveurs, l'antivirus que sur les postes des utilisateurs"
+    },
+    {
+     "id": "b",
+     "text": "L'EDR remplace le pare-feu, l'antivirus remplace le SIEM"
+    },
+    {
+     "id": "c",
+     "text": "L'EDR se limite à comparer les fichiers à une base de signatures"
+    },
+    {
+     "id": "d",
+     "text": "L'EDR observe le comportement des processus et permet d'enquêter et d'isoler un poste"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "SOC et détection",
+   "explanation": "L'antivirus classique repose surtout sur des signatures. L'EDR collecte la télémétrie des postes (processus, connexions, registre), détecte des comportements et offre des actions de réponse (isolement, arrêt de processus)."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "L'EDR remonte cette chaîne de processus sur un poste de la comptabilité :\n\nWINWORD.EXE\n  └─ powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3...\n\nQuelle est l'interprétation la plus probable ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Word installe une mise à jour en arrière-plan"
+    },
+    {
+     "id": "b",
+     "text": "L'utilisateur a ouvert PowerShell depuis le menu Démarrer pendant qu'il rédigeait un document"
+    },
+    {
+     "id": "c",
+     "text": "Un document Word piégé a lancé une commande PowerShell encodée : il faut escalader"
+    },
+    {
+     "id": "d",
+     "text": "L'antivirus analyse le document avec PowerShell"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "SOC et détection",
+   "explanation": "Word n'a aucune raison légitime de lancer PowerShell, encore moins fenêtre masquée et commande encodée en Base64. C'est le schéma d'une macro malveillante (ATT&CK T1059.001)."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Une alerte « PowerShell suspect » se déclenche chaque nuit sur le script de sauvegarde, légitime, d'un administrateur. Que faites-vous ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Désactiver la règle : elle produit trop d'alertes"
+    },
+    {
+     "id": "b",
+     "text": "Ajouter une exclusion ciblée sur ce script et ce compte, puis documenter"
+    },
+    {
+     "id": "c",
+     "text": "Ignorer désormais toutes les alertes PowerShell qui arrivent pendant la nuit"
+    },
+    {
+     "id": "d",
+     "text": "Supprimer PowerShell des serveurs concernés"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "SOC et détection",
+   "explanation": "C'est un faux positif. On affine la règle par une exclusion précise (script, compte, machine) : désactiver la règle créerait un angle mort exploitable par un attaquant."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Dans un SOC, à quoi sert un SOAR ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "À automatiser les étapes de réponse : enrichir l'alerte, isoler, ouvrir un ticket"
+    },
+    {
+     "id": "b",
+     "text": "À stocker les journaux pendant la durée légale, puis à les archiver automatiquement"
+    },
+    {
+     "id": "c",
+     "text": "À chiffrer les échanges entre les analystes"
+    },
+    {
+     "id": "d",
+     "text": "À scanner les vulnérabilités des serveurs"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "SOC et détection",
+   "explanation": "Le SOAR orchestre les outils et exécute des playbooks : enrichissement (réputation d'IP, hash), actions de confinement, création de tickets. Le SIEM, lui, collecte et corrèle."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Dans le guide NIST SP 800-61, dans quel ordre s'enchaînent les phases de la réponse à incident ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Détection et analyse ; préparation ; retour d'expérience ; confinement, éradication et récupération"
+    },
+    {
+     "id": "b",
+     "text": "Confinement, éradication et récupération ; détection et analyse ; préparation ; retour d'expérience"
+    },
+    {
+     "id": "c",
+     "text": "Préparation ; confinement, éradication et récupération ; détection et analyse ; retour d'expérience"
+    },
+    {
+     "id": "d",
+     "text": "Préparation ; détection et analyse ; confinement, éradication et récupération ; retour d'expérience"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "SOC et détection",
+   "explanation": "Le cycle NIST : on se prépare, on détecte et on analyse, on confine puis on éradique et on restaure, et on termine par les activités post-incident (leçons apprises)."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Pourquoi toutes les sources envoyées au SIEM doivent-elles être synchronisées sur la même horloge (NTP) ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pour réduire le volume de journaux à stocker"
+    },
+    {
+     "id": "b",
+     "text": "Pour chiffrer les journaux pendant leur transport entre les sources et le SIEM central"
+    },
+    {
+     "id": "c",
+     "text": "Pour reconstruire une chronologie fiable en croisant les journaux de plusieurs sources"
+    },
+    {
+     "id": "d",
+     "text": "Pour accélérer la recherche dans les journaux"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "SOC et détection",
+   "explanation": "La corrélation repose sur l'ordre des événements. Des horloges décalées de quelques minutes rendent la chronologie d'une attaque fausse, voire inexploitable comme preuve."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Vous voulez tracer, sur les postes Windows, chaque création de processus avec sa ligne de commande complète. Quelle source vous le fournit ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Le journal DNS du contrôleur de domaine"
+    },
+    {
+     "id": "b",
+     "text": "Sysmon, événement 1 (Process Create)"
+    },
+    {
+     "id": "c",
+     "text": "Le journal Application de Windows"
+    },
+    {
+     "id": "d",
+     "text": "Les journaux du serveur DHCP"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "SOC et détection",
+   "explanation": "Sysmon (événement 1) enregistre chaque création de processus, avec la ligne de commande, le processus parent et l'empreinte du fichier. L'événement de sécurité 4688 le fait aussi, si l'audit est activé."
+  },
+  {
+   "type": "mcq_multi",
+   "prompt": "Cochez les sources à collecter en priorité pour détecter un déplacement latéral dans le réseau interne (3 réponses attendues) :",
+   "options": [
+    {
+     "id": "a",
+     "text": "Les journaux des files d'attente d'impression"
+    },
+    {
+     "id": "b",
+     "text": "Les journaux d'authentification des contrôleurs de domaine"
+    },
+    {
+     "id": "c",
+     "text": "La télémétrie EDR ou Sysmon des postes et des serveurs"
+    },
+    {
+     "id": "d",
+     "text": "Les journaux des flux internes (pare-feu, NetFlow)"
+    }
+   ],
+   "correct": [
+    "b",
+    "c",
+    "d"
+   ],
+   "points": 1,
+   "domain": "SOC et détection",
+   "explanation": "Un déplacement latéral laisse des traces d'authentification (ouvertures de session réseau), de processus (exécution à distance) et de flux entre machines internes."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Avant de lancer le moindre scan chez un client, quel document est indispensable ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "La liste des mots de passe des administrateurs"
+    },
+    {
+     "id": "b",
+     "text": "Le rapport du précédent test d'intrusion"
+    },
+    {
+     "id": "c",
+     "text": "Un accord oral du responsable informatique, confirmé plus tard par téléphone"
+    },
+    {
+     "id": "d",
+     "text": "Une autorisation écrite qui fixe le périmètre et les règles d'engagement"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Tests d'intrusion",
+   "explanation": "Sans autorisation écrite du propriétaire du système (périmètre, dates, règles d'engagement), un test d'intrusion est un accès frauduleux au sens du Code pénal."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Que fait cette commande ?\n\nnmap -sS -p- -T4 10.0.0.5",
+   "options": [
+    {
+     "id": "a",
+     "text": "Un scan des ports UDP les plus courants de la machine 10.0.0.5"
+    },
+    {
+     "id": "b",
+     "text": "Un ping de toutes les machines du réseau 10.0.0.0/24"
+    },
+    {
+     "id": "c",
+     "text": "Un scan SYN de l'ensemble des ports TCP de la machine 10.0.0.5"
+    },
+    {
+     "id": "d",
+     "text": "Un scan qui exploite les vulnérabilités trouvées sur 10.0.0.5"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Tests d'intrusion",
+   "explanation": "-sS : scan SYN (semi-ouvert). -p- : les 65 535 ports TCP. -T4 : cadence rapide. nmap ne fait ici que de la découverte, pas d'exploitation."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Un scan nmap -sV renvoie :\n\n80/tcp open http Apache httpd 2.4.49\n\nQuelle est la suite logique ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Lancer immédiatement tous les exploits disponibles"
+    },
+    {
+     "id": "b",
+     "text": "Chercher les vulnérabilités connues de cette version précise, puis les vérifier"
+    },
+    {
+     "id": "c",
+     "text": "Conclure que le serveur est à jour, puisque sa version est affichée en clair"
+    },
+    {
+     "id": "d",
+     "text": "Passer à une autre machine : le port 80 n'a pas d'intérêt"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Tests d'intrusion",
+   "explanation": "La détection de version sert à rechercher les CVE associées (ici, Apache 2.4.49 est connu pour une traversée de répertoires). On vérifie ensuite, dans le cadre des règles d'engagement."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Dans Burp Suite, vous remplacez id=1042 par id=1043 dans la requête GET /factures?id=1042 et vous obtenez la facture d'un autre client. De quelle faille s'agit-il ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "D'un contrôle d'accès défaillant (référence directe non sécurisée, IDOR)"
+    },
+    {
+     "id": "b",
+     "text": "D'une injection SQL dans le paramètre id"
+    },
+    {
+     "id": "c",
+     "text": "D'une faille XSS réfléchie"
+    },
+    {
+     "id": "d",
+     "text": "D'une falsification de requête intersite (CSRF) sur le paramètre de la facture"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Tests d'intrusion",
+   "explanation": "L'application ne vérifie pas que l'objet demandé appartient à l'utilisateur connecté. C'est la catégorie A01 du Top 10 OWASP : Broken Access Control."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Sur un formulaire de connexion, saisir  ' OR '1'='1' --  dans le champ identifiant ouvre une session. Quelle correction recommandez-vous dans le rapport ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Un filtrage des apostrophes en JavaScript dans le navigateur"
+    },
+    {
+     "id": "b",
+     "text": "Un mot de passe plus long pour les administrateurs"
+    },
+    {
+     "id": "c",
+     "text": "Le passage du site en HTTPS"
+    },
+    {
+     "id": "d",
+     "text": "Des requêtes préparées (paramétrées) côté serveur"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Tests d'intrusion",
+   "explanation": "L'injection SQL vient de la concaténation de la saisie dans la requête. Les requêtes préparées séparent le code des données. Un filtrage côté navigateur se contourne en une requête."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Vous postez  <script>alert(1)</script>  dans un commentaire. La fenêtre s'affiche ensuite chez tous les visiteurs de la page. Comment s'appelle cette faille ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Une XSS réfléchie"
+    },
+    {
+     "id": "b",
+     "text": "Une injection SQL"
+    },
+    {
+     "id": "c",
+     "text": "Une XSS stockée"
+    },
+    {
+     "id": "d",
+     "text": "Une inclusion de fichier local"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Tests d'intrusion",
+   "explanation": "Le script est enregistré par le serveur puis servi à tous les visiteurs : c'est une XSS stockée (persistante). La XSS réfléchie ne touche que la victime qui suit un lien piégé."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Lors de l'audit d'un réseau Wi-Fi WPA2-Personnel, que devez-vous capturer pour tenter de retrouver la clé hors ligne ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Le nom du réseau (SSID) diffusé par la borne"
+    },
+    {
+     "id": "b",
+     "text": "La poignée de main en quatre temps (4-way handshake) d'un client"
+    },
+    {
+     "id": "c",
+     "text": "L'adresse MAC de la borne Wi-Fi"
+    },
+    {
+     "id": "d",
+     "text": "Une trame de balise (beacon) émise régulièrement par la borne"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Tests d'intrusion",
+   "explanation": "Le handshake capturé (ou le PMKID) permet de tester des mots de passe candidats hors ligne, avec un dictionnaire, sans plus solliciter le réseau."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Vous avez récupéré une base de hachages de mots de passe. Vous lancez hashcat avec le fichier rockyou.txt. De quel type d'attaque s'agit-il ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Une attaque par dictionnaire"
+    },
+    {
+     "id": "b",
+     "text": "Une attaque par force brute exhaustive"
+    },
+    {
+     "id": "c",
+     "text": "Une attaque par rejeu"
+    },
+    {
+     "id": "d",
+     "text": "Une attaque de l'homme du milieu"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Tests d'intrusion",
+   "explanation": "On teste une liste de mots de passe déjà connus (rockyou.txt) au lieu de toutes les combinaisons possibles. C'est bien plus rapide contre des mots de passe humains."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Pourquoi un testeur préfère-t-il souvent un reverse shell à un bind shell ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Le reverse shell est chiffré par défaut, pas le bind shell"
+    },
+    {
+     "id": "b",
+     "text": "Le reverse shell donne toujours les droits administrateur"
+    },
+    {
+     "id": "c",
+     "text": "Le reverse shell ne laisse aucune trace dans les journaux de la machine compromise"
+    },
+    {
+     "id": "d",
+     "text": "La cible ouvre elle-même la connexion vers lui : le trafic sortant est moins filtré"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Tests d'intrusion",
+   "explanation": "Avec un bind shell, il faut se connecter à un port ouvert sur la cible, souvent bloqué en entrée. Le reverse shell part de la cible vers l'attaquant, ce que les pare-feu laissent plus souvent passer."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "À qui s'adresse la synthèse managériale d'un rapport de test d'intrusion, et que contient-elle ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Aux développeurs : le détail des requêtes et des charges utilisées pendant les tests"
+    },
+    {
+     "id": "b",
+     "text": "Aux administrateurs : la liste complète des ports ouverts"
+    },
+    {
+     "id": "c",
+     "text": "À la direction : les risques pour l'activité et les priorités, sans jargon technique"
+    },
+    {
+     "id": "d",
+     "text": "Au testeur : la liste des outils à relancer l'an prochain"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Tests d'intrusion",
+   "explanation": "La synthèse traduit les constats en risques métier et en décisions à prendre. Le détail technique reproductible figure dans la suite du rapport, pour les équipes techniques."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Une note de quatre pages sur l'évolution des rançongiciels dans le secteur de la santé, destinée au comité de direction, relève de quel niveau de renseignement sur la menace ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Tactique"
+    },
+    {
+     "id": "b",
+     "text": "Stratégique"
+    },
+    {
+     "id": "c",
+     "text": "Opérationnel"
+    },
+    {
+     "id": "d",
+     "text": "Technique"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "CTI et OSINT",
+   "explanation": "Le niveau stratégique éclaire les décideurs : tendances, acteurs, risques pour l'organisation. Les niveaux opérationnel et tactique s'adressent aux équipes de défense (campagnes, modes opératoires, indicateurs)."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Selon la « pyramide de la douleur », quel type d'indicateur coûte le plus cher à l'attaquant lorsqu'on le détecte ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ses tactiques, techniques et procédures (TTP)"
+    },
+    {
+     "id": "b",
+     "text": "Les empreintes (hash) de ses fichiers"
+    },
+    {
+     "id": "c",
+     "text": "Les adresses IP de ses serveurs"
+    },
+    {
+     "id": "d",
+     "text": "Les noms de domaine qu'il utilise pour ses serveurs"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "CTI et OSINT",
+   "explanation": "Un hash, une adresse IP ou un domaine se changent en quelques minutes. Modifier sa façon d'opérer (TTP) oblige l'attaquant à revoir ses outils et ses méthodes."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Dans MITRE ATT&CK, la technique T1566 (Phishing) est rattachée à quelle tactique ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Persistance (Persistence)"
+    },
+    {
+     "id": "b",
+     "text": "Exfiltration"
+    },
+    {
+     "id": "c",
+     "text": "Élévation de privilèges (Privilege Escalation)"
+    },
+    {
+     "id": "d",
+     "text": "Accès initial (Initial Access)"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "CTI et OSINT",
+   "explanation": "Les tactiques décrivent l'objectif de l'attaquant, les techniques la manière. L'hameçonnage sert à obtenir un premier point d'entrée : tactique Initial Access (TA0001)."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Quels sont les quatre sommets du modèle du Diamant (Diamond Model) ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Reconnaissance, intrusion, exploitation, exfiltration"
+    },
+    {
+     "id": "b",
+     "text": "Confidentialité, intégrité, disponibilité, traçabilité"
+    },
+    {
+     "id": "c",
+     "text": "Adversaire, capacité, infrastructure, victime"
+    },
+    {
+     "id": "d",
+     "text": "Stratégique, opérationnel, tactique, technique"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "CTI et OSINT",
+   "explanation": "Le modèle du Diamant décrit chaque événement d'intrusion par quatre éléments reliés : un adversaire utilise une capacité, via une infrastructure, contre une victime."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Un partenaire vous transmet un rapport marqué TLP:RED. Que pouvez-vous en faire ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Le partager avec toute votre organisation"
+    },
+    {
+     "id": "b",
+     "text": "Le garder pour vous : il ne doit pas être diffusé au-delà des destinataires"
+    },
+    {
+     "id": "c",
+     "text": "Le partager avec vos clients et vos partenaires, sous accord de confidentialité"
+    },
+    {
+     "id": "d",
+     "text": "Le publier, à condition de citer la source"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "CTI et OSINT",
+   "explanation": "TLP:RED : réservé aux seuls destinataires. TLP:AMBER : organisation (et clients si nécessaire). TLP:GREEN : communauté. TLP:CLEAR : diffusion libre."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Quelle est la différence entre STIX et TAXII ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "STIX est un format pour décrire la menace, TAXII un protocole pour l'échanger"
+    },
+    {
+     "id": "b",
+     "text": "STIX est un protocole d'échange, TAXII un format de description"
+    },
+    {
+     "id": "c",
+     "text": "STIX sert aux indicateurs réseau, TAXII aux indicateurs relevés sur les systèmes"
+    },
+    {
+     "id": "d",
+     "text": "STIX est la version libre de TAXII, qui est payant"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "CTI et OSINT",
+   "explanation": "STIX structure le renseignement (indicateurs, acteurs, campagnes, relations) en JSON. TAXII définit comment les plateformes (OpenCTI, MISP) se le transmettent."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Que renvoie cette recherche Google ?\n\nsite:exemple.fr filetype:pdf \"confidentiel\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "Tous les fichiers confidentiels du serveur exemple.fr, même ceux qui ne sont pas publiés"
+    },
+    {
+     "id": "b",
+     "text": "Les sites qui citent exemple.fr dans un PDF confidentiel"
+    },
+    {
+     "id": "c",
+     "text": "Les PDF du site exemple.fr protégés par un mot de passe"
+    },
+    {
+     "id": "d",
+     "text": "Les PDF indexés du site exemple.fr qui contiennent le mot « confidentiel »"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "CTI et OSINT",
+   "explanation": "Les opérateurs restreignent la recherche à un site, à un type de fichier et à une expression exacte. Google ne renvoie que ce qu'il a pu indexer, donc ce qui est publiquement accessible."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Vous devez consulter le profil d'un suspect sur un réseau social dans le cadre d'une enquête OSINT. Quelle précaution OPSEC s'impose ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Utiliser votre compte personnel, plus crédible"
+    },
+    {
+     "id": "b",
+     "text": "Lui envoyer une demande d'ami pour consulter l'ensemble de son profil"
+    },
+    {
+     "id": "c",
+     "text": "Utiliser un compte d'enquête dédié, depuis un environnement isolé"
+    },
+    {
+     "id": "d",
+     "text": "Vous connecter depuis le réseau de votre client"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "CTI et OSINT",
+   "explanation": "Un enquêteur ne doit pas révéler son identité ni celle de son employeur : compte dédié (avatar), machine virtuelle et connexion distinctes. Prendre contact avec la cible sort du cadre passif de l'OSINT."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Pendant une enquête OSINT, vous trouvez dans une fuite l'identifiant et le mot de passe d'un salarié de la cible. Pouvez-vous vous connecter pour vérifier qu'ils fonctionnent ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Oui : l'information est publique, donc son usage est libre dans le cadre d'une enquête"
+    },
+    {
+     "id": "b",
+     "text": "Non : ce serait un accès frauduleux à un système d'information, même pour vérifier"
+    },
+    {
+     "id": "c",
+     "text": "Oui, à condition de ne rien modifier une fois connecté"
+    },
+    {
+     "id": "d",
+     "text": "Oui, si vous prévenez ensuite le salarié concerné"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "CTI et OSINT",
+   "explanation": "L'OSINT se limite à la collecte passive de sources ouvertes. Utiliser un identifiant trouvé constitue un accès frauduleux à un système de traitement automatisé de données (article 323-1 du Code pénal), sauf autorisation écrite."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Une source est cotée « B2 » selon l'échelle de l'Amirauté. Que mesure cette cotation ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Deux choses séparées : la fiabilité de la source et la crédibilité de l'information"
+    },
+    {
+     "id": "b",
+     "text": "Le niveau de confidentialité de l'information"
+    },
+    {
+     "id": "c",
+     "text": "L'ancienneté de l'information, en mois"
+    },
+    {
+     "id": "d",
+     "text": "Le nombre de sources indépendantes qui confirment l'information, sur une échelle de A à F"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "CTI et OSINT",
+   "explanation": "La lettre (A à F) évalue la fiabilité de la source, le chiffre (1 à 6) la crédibilité de l'information. Une source fiable peut transmettre une information douteuse, et inversement."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Vous intervenez sur un serveur compromis, encore allumé. Selon l'ordre de volatilité, que collectez-vous en premier ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "L'image complète du disque"
+    },
+    {
+     "id": "b",
+     "text": "Les sauvegardes de la semaine"
+    },
+    {
+     "id": "c",
+     "text": "Les journaux archivés sur le SIEM"
+    },
+    {
+     "id": "d",
+     "text": "La mémoire vive"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Forensic et cloud",
+   "explanation": "On collecte d'abord ce qui disparaît le plus vite : mémoire vive, connexions, processus. Le disque et les archives changent peu et peuvent attendre."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Pourquoi calcule-t-on l'empreinte (SHA-256) d'un disque avant et après en avoir fait l'image ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pour compresser l'image et gagner de la place"
+    },
+    {
+     "id": "b",
+     "text": "Pour chiffrer l'image avant de la transmettre"
+    },
+    {
+     "id": "c",
+     "text": "Pour prouver que la copie est identique à l'original et n'a pas été altérée"
+    },
+    {
+     "id": "d",
+     "text": "Pour retrouver plus vite les fichiers supprimés lors de l'analyse de la copie"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Forensic et cloud",
+   "explanation": "Deux empreintes identiques démontrent l'intégrité de la copie. C'est une condition pour que l'analyse, menée sur la copie, soit recevable."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "À quoi sert la chaîne de preuves (chain of custody) ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "À classer les preuves par ordre d'importance"
+    },
+    {
+     "id": "b",
+     "text": "À tracer qui a détenu chaque preuve, quand, et ce qui en a été fait"
+    },
+    {
+     "id": "c",
+     "text": "À relier entre eux les indicateurs de compromission relevés sur les machines"
+    },
+    {
+     "id": "d",
+     "text": "À chiffrer les preuves pendant leur transport"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Forensic et cloud",
+   "explanation": "Chaque transfert et chaque manipulation sont consignés (qui, quand, quoi, empreinte). Sans cette traçabilité, une preuve peut être contestée devant un tribunal."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Avec Volatility, un processus n'apparaît pas dans la sortie de pslist, mais apparaît dans celle de psscan. Que faut-il en penser ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Il est terminé ou volontairement masqué : il mérite une analyse"
+    },
+    {
+     "id": "b",
+     "text": "C'est un processus système normal"
+    },
+    {
+     "id": "c",
+     "text": "L'image mémoire est corrompue et ne peut plus servir à aucune analyse"
+    },
+    {
+     "id": "d",
+     "text": "Le processus tourne sur une autre machine"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Forensic et cloud",
+   "explanation": "pslist suit la liste chaînée des processus actifs, psscan recherche les structures en mémoire. Un processus vu seulement par psscan est soit terminé, soit retiré de la liste par un rootkit."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Dans une capture réseau, un poste émet des milliers de requêtes DNS du type :\n\na9f3k2l8x0q1.data.exemple-cdn.net\nb7d1m4z9p2w5.data.exemple-cdn.net\n\nQuelle hypothèse privilégiez-vous ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Une panne du serveur DNS interne"
+    },
+    {
+     "id": "b",
+     "text": "Une navigation web intensive de l'utilisateur pendant sa pause déjeuner"
+    },
+    {
+     "id": "c",
+     "text": "Une mise à jour de l'antivirus"
+    },
+    {
+     "id": "d",
+     "text": "Une exfiltration ou un canal de commande caché dans le DNS"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Forensic et cloud",
+   "explanation": "Des sous-domaines longs, aléatoires et très nombreux vers un même domaine sont typiques d'un tunnel DNS : les données sont encodées dans le nom demandé."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Un compartiment S3 laissé en accès public a exposé des données clients. Selon le modèle de responsabilité partagée d'AWS, qui est responsable ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "AWS : il est responsable de toutes les données hébergées chez lui"
+    },
+    {
+     "id": "b",
+     "text": "AWS et le client, à parts égales"
+    },
+    {
+     "id": "c",
+     "text": "Le client : la configuration des accès à ses données lui revient"
+    },
+    {
+     "id": "d",
+     "text": "Personne : un compartiment S3 est public par nature"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Forensic et cloud",
+   "explanation": "AWS répond de la sécurité DU cloud (centres de données, matériel, hyperviseur). Le client répond de la sécurité DANS le cloud : identités, configurations, données."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Une application ne fait que lire les fichiers d'un seul compartiment S3. Sa politique IAM est :\n\n{ \"Effect\": \"Allow\", \"Action\": \"s3:*\", \"Resource\": \"*\" }\n\nQuel est le problème ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Elle est refusée par AWS : l'étoile n'est pas autorisée"
+    },
+    {
+     "id": "b",
+     "text": "Elle donne tous les droits S3 sur tous les compartiments : il faut la restreindre"
+    },
+    {
+     "id": "c",
+     "text": "Elle ne donne aucun droit : il manque la clé Principal, obligatoire dans une politique"
+    },
+    {
+     "id": "d",
+     "text": "Elle n'autorise que la lecture, pas l'écriture"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Forensic et cloud",
+   "explanation": "Le moindre privilège impose de limiter l'action (s3:GetObject) et la ressource (l'ARN du compartiment concerné). Avec s3:* sur *, une compromission de l'application expose tout S3."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Dans un VPC AWS, quelle est la différence entre un groupe de sécurité (Security Group) et une ACL réseau (NACL) ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Le groupe de sécurité est à états, au niveau de l'instance ; la NACL est sans état, au niveau du sous-réseau"
+    },
+    {
+     "id": "b",
+     "text": "Le groupe de sécurité est sans état, au niveau du sous-réseau ; la NACL est à états, au niveau de l'instance"
+    },
+    {
+     "id": "c",
+     "text": "Le groupe de sécurité filtre le trafic sortant, la NACL le trafic entrant"
+    },
+    {
+     "id": "d",
+     "text": "Le groupe de sécurité s'applique aux utilisateurs, la NACL aux instances"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Forensic et cloud",
+   "explanation": "Un groupe de sécurité autorise automatiquement les réponses (à états) et s'attache aux instances. Une NACL s'applique au sous-réseau et exige des règles dans les deux sens (sans état)."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Un incident touche un compte AWS. Quelle source vous dit qui a appelé quelle API, quand et depuis quelle adresse ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "CloudWatch Metrics"
+    },
+    {
+     "id": "b",
+     "text": "AWS Config"
+    },
+    {
+     "id": "c",
+     "text": "Amazon Macie"
+    },
+    {
+     "id": "d",
+     "text": "CloudTrail"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Forensic et cloud",
+   "explanation": "CloudTrail journalise les appels d'API du compte (identité, action, heure, adresse source). C'est la première source pour reconstituer un incident AWS."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Une instance EC2 est compromise. Quel est le bon enchaînement ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "La terminer immédiatement pour arrêter l'attaque"
+    },
+    {
+     "id": "b",
+     "text": "La redémarrer pour vider la mémoire, puis l'analyser"
+    },
+    {
+     "id": "c",
+     "text": "L'isoler avec un groupe de sécurité restrictif, prendre un instantané des volumes, puis analyser"
+    },
+    {
+     "id": "d",
+     "text": "Supprimer ses volumes, puis recréer l'instance"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Forensic et cloud",
+   "explanation": "Dans le cloud, les ressources sont éphémères : terminer l'instance détruit les preuves. On isole, on préserve (instantanés EBS, mémoire si possible), puis on analyse sur des copies."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Que fait un pare-feu à états (stateful) qu'un pare-feu sans état ne fait pas ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Il déchiffre le trafic HTTPS pour l'inspecter"
+    },
+    {
+     "id": "b",
+     "text": "Il suit les connexions et laisse passer automatiquement les réponses attendues"
+    },
+    {
+     "id": "c",
+     "text": "Il bloque les fichiers malveillants par leur signature"
+    },
+    {
+     "id": "d",
+     "text": "Il authentifie les utilisateurs avant de laisser passer leurs connexions sortantes"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Architecture, IoT et réglementation",
+   "explanation": "Le pare-feu à états garde en mémoire les connexions établies : le trafic de retour est autorisé sans règle dédiée. Le déchiffrement et l'inspection applicative relèvent du pare-feu de nouvelle génération."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Que fait cette règle Suricata ?\n\nalert tcp any any -> $HOME_NET 22 (msg:\"SSH brute force\"; flags:S; threshold: type threshold, track by_src, count 5, seconds 60; sid:1000001;)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Elle alerte quand une même source ouvre 5 connexions SSH en 60 secondes, sans bloquer"
+    },
+    {
+     "id": "b",
+     "text": "Elle bloque toute connexion SSH vers le réseau interne"
+    },
+    {
+     "id": "c",
+     "text": "Elle alerte à chaque connexion SSH, quelle que soit la source"
+    },
+    {
+     "id": "d",
+     "text": "Elle bloque une source après 5 mots de passe SSH erronés"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Architecture, IoT et réglementation",
+   "explanation": "L'action « alert » génère une alerte sans couper le flux (il faudrait « drop » en mode IPS). Le seuil compte les paquets SYN vers le port 22 par adresse source : 5 en 60 secondes."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Où place-t-on un WAF et que protège-t-il ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Devant le routeur : il filtre les paquets par adresse et par port"
+    },
+    {
+     "id": "b",
+     "text": "Sur les postes : il analyse les fichiers téléchargés"
+    },
+    {
+     "id": "c",
+     "text": "Dans la base de données : il chiffre les tables sensibles"
+    },
+    {
+     "id": "d",
+     "text": "Devant l'application web : il inspecte les requêtes HTTP et bloque les injections ou les XSS"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Architecture, IoT et réglementation",
+   "explanation": "Le WAF travaille au niveau applicatif (couche 7), en amont de l'application. Il réduit le risque, mais ne remplace pas la correction des failles dans le code."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "En quoi une approche ZTNA diffère-t-elle d'un VPN classique ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Elle chiffre le trafic, ce que le VPN ne fait pas"
+    },
+    {
+     "id": "b",
+     "text": "Elle donne accès à tout le réseau interne, mais plus rapidement"
+    },
+    {
+     "id": "c",
+     "text": "Elle ouvre l'accès application par application, après vérification de l'identité et du poste"
+    },
+    {
+     "id": "d",
+     "text": "Elle supprime l'authentification pour les postes de l'entreprise"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Architecture, IoT et réglementation",
+   "explanation": "Un VPN classique place l'utilisateur dans le réseau interne. Le ZTNA n'accorde qu'un accès à une application donnée, réévalué selon l'identité, l'état du poste et le contexte."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Un courtier MQTT (broker) est exposé sans authentification. Que permet cette commande ?\n\nmosquitto_sub -h 203.0.113.20 -t '#'",
+   "options": [
+    {
+     "id": "a",
+     "text": "De supprimer tous les sujets du courtier"
+    },
+    {
+     "id": "b",
+     "text": "De s'abonner à tous les sujets et de lire tous les messages qui y circulent"
+    },
+    {
+     "id": "c",
+     "text": "De redémarrer à distance l'ensemble des objets connectés qui utilisent ce courtier"
+    },
+    {
+     "id": "d",
+     "text": "De changer le mot de passe du courtier"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Architecture, IoT et réglementation",
+   "explanation": "Le caractère # est le joker multi-niveaux : on reçoit les messages de tous les sujets (topics). Sans authentification ni chiffrement, n'importe qui peut lire, et souvent publier."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Quelle est la principale faiblesse de sécurité du protocole Modbus/TCP ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Il ne prévoit ni authentification ni chiffrement"
+    },
+    {
+     "id": "b",
+     "text": "Il ne fonctionne que sur des liaisons série anciennes"
+    },
+    {
+     "id": "c",
+     "text": "Il impose un mot de passe trop court"
+    },
+    {
+     "id": "d",
+     "text": "Il est limité à dix équipements par réseau"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Architecture, IoT et réglementation",
+   "explanation": "Modbus a été conçu pour des réseaux isolés : toute machine capable de joindre l'automate peut lire ou écrire ses registres. La protection repose donc sur la segmentation et la surveillance."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Dans un environnement industriel (OT), quelle est la priorité en matière de sécurité ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "La confidentialité des données, comme en informatique de gestion"
+    },
+    {
+     "id": "b",
+     "text": "L'application immédiate de chaque correctif publié"
+    },
+    {
+     "id": "c",
+     "text": "Le chiffrement systématique de tous les échanges"
+    },
+    {
+     "id": "d",
+     "text": "La disponibilité de l'installation et la sûreté des personnes"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Architecture, IoT et réglementation",
+   "explanation": "En OT, un arrêt ou un comportement imprévu peut avoir des conséquences physiques. La disponibilité et la sûreté passent avant la confidentialité, et un correctif ne s'applique qu'après qualification."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Que prévoit la directive NIS2 lorsqu'une entité concernée subit un incident important ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Une notification unique sous un mois"
+    },
+    {
+     "id": "b",
+     "text": "Une déclaration à la CNIL sous 72 heures, quel que soit le type d'incident"
+    },
+    {
+     "id": "c",
+     "text": "Une alerte précoce sous 24 heures, puis une notification sous 72 heures"
+    },
+    {
+     "id": "d",
+     "text": "Aucune déclaration si l'incident est résolu en interne"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Architecture, IoT et réglementation",
+   "explanation": "NIS2 impose une alerte précoce à l'autorité compétente ou au CSIRT sous 24 heures, une notification d'incident sous 72 heures, puis un rapport final sous un mois."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "À qui s'applique le règlement européen DORA ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "À toutes les entreprises de plus de 50 salariés"
+    },
+    {
+     "id": "b",
+     "text": "Aux entités financières et à leurs prestataires de services informatiques critiques"
+    },
+    {
+     "id": "c",
+     "text": "Aux fabricants d'objets connectés vendus en Europe"
+    },
+    {
+     "id": "d",
+     "text": "Aux hébergeurs de données de santé"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Architecture, IoT et réglementation",
+   "explanation": "DORA (résilience opérationnelle numérique) vise le secteur financier : banques, assurances, sociétés de gestion, et leurs prestataires TIC critiques. Les produits connectés relèvent du Cyber Resilience Act."
+  },
+  {
+   "type": "mcq_single",
+   "prompt": "Pourquoi le CLOUD Act américain pose-t-il une question de souveraineté pour une entreprise européenne ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Les autorités américaines peuvent exiger des données d'un fournisseur américain, même hébergées en Europe"
+    },
+    {
+     "id": "b",
+     "text": "Il interdit aux entreprises européennes d'utiliser un cloud américain"
+    },
+    {
+     "id": "c",
+     "text": "Il oblige à stocker les données européennes aux États-Unis"
+    },
+    {
+     "id": "d",
+     "text": "Il supprime l'application du RGPD aux données hébergées dans le cloud"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Architecture, IoT et réglementation",
+   "explanation": "Le CLOUD Act s'applique aux fournisseurs soumis au droit américain, quel que soit le lieu d'hébergement. D'où l'intérêt des offres qualifiées SecNumCloud pour les données sensibles."
+  }
+ ]
+}

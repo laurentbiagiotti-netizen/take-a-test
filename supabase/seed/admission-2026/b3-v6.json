@@ -1,0 +1,1460 @@
+{
+ "title": "Admission Bachelor 3 Cybersécurité 2026 : une semaine chez Atelier Nova",
+ "description": "Vous commencez votre alternance au service informatique d'Atelier Nova, une entreprise de 80 salariés. Du lundi au vendredi, vous traitez 50 situations réelles : pannes réseau, comptes et droits, tentative d'hameçonnage, scripts, pare-feu. Chaque question se suffit à elle-même. Durée : 50 minutes. Une question à la fois, sans retour en arrière : une réponse validée est définitive.",
+ "questions": [
+  {
+   "position": 1,
+   "type": "mcq_single",
+   "prompt": "LUNDI, 9 h. On vous confie un poste qui « n'a pas de réseau ». La commande ipconfig affiche :\n\nAdresse IPv4 : 169.254.18.7\nMasque : 255.255.0.0\nPasserelle par défaut : (vide)\n\nQuelle est la cause la plus probable ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Le serveur DNS de l'entreprise est tombé en panne"
+    },
+    {
+     "id": "b",
+     "text": "Le poste n'a reçu aucune réponse d'un serveur DHCP"
+    },
+    {
+     "id": "c",
+     "text": "Le poste a reçu une adresse publique par erreur"
+    },
+    {
+     "id": "d",
+     "text": "Le pare-feu de l'entreprise bloque ce poste depuis sa mise en service"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Réseaux",
+   "explanation": "Une adresse en 169.254.x.x (APIPA) est attribuée par le poste lui-même quand aucun serveur DHCP ne répond : câble, VLAN, service DHCP arrêté ou plage épuisée."
+  },
+  {
+   "position": 2,
+   "type": "mcq_single",
+   "prompt": "Réseau d'Atelier Nova : bureaux en 192.168.10.0/24, serveurs en 192.168.20.0/24, Wi-Fi invités en 192.168.30.0/24. La passerelle de chaque réseau finit par .254.\n\nVotre poste a maintenant l'adresse 192.168.10.57/24. Vous ouvrez un dossier sur le serveur de fichiers 192.168.20.5. Par où passent vos paquets ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Par la passerelle 192.168.10.254, car le serveur est dans un autre réseau"
+    },
+    {
+     "id": "b",
+     "text": "Directement vers le serveur, car les deux adresses commencent par 192.168"
+    },
+    {
+     "id": "c",
+     "text": "Par le serveur DNS, qui transmet ensuite les paquets au serveur de fichiers"
+    },
+    {
+     "id": "d",
+     "text": "Par le serveur DHCP, qui connaît les adresses de tous les postes"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Réseaux",
+   "explanation": "Avec un masque /24, 192.168.10.57 et 192.168.20.5 sont dans deux réseaux différents. Le poste envoie donc ses paquets à sa passerelle, qui les route."
+  },
+  {
+   "position": 3,
+   "type": "mcq_single",
+   "prompt": "Depuis votre poste :\n\nping 192.168.20.5 : réponse en 1 ms\nping srv-fichiers : « Impossible de trouver l'hôte srv-fichiers »\n\nOù se situe le problème ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Dans le câble réseau du poste"
+    },
+    {
+     "id": "b",
+     "text": "Dans le routage entre les deux réseaux"
+    },
+    {
+     "id": "c",
+     "text": "Dans le service DHCP"
+    },
+    {
+     "id": "d",
+     "text": "Dans la résolution de noms (DNS)"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Logique et diagnostic",
+   "explanation": "Le serveur répond par son adresse IP : le réseau et le routage fonctionnent. Seule la traduction du nom en adresse échoue : c'est le DNS (serveur DNS configuré, enregistrement manquant)."
+  },
+  {
+   "position": 4,
+   "type": "mcq_single",
+   "prompt": "Le responsable veut un réseau dédié aux 25 caméras de l'entrepôt, le plus petit possible. Quel masque proposez-vous ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "/28, soit 14 adresses utilisables"
+    },
+    {
+     "id": "b",
+     "text": "/26, soit 62 adresses utilisables"
+    },
+    {
+     "id": "c",
+     "text": "/27, soit 30 adresses utilisables"
+    },
+    {
+     "id": "d",
+     "text": "/24, soit 254 adresses utilisables"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Réseaux",
+   "explanation": "Un /27 offre 32 adresses, dont 30 utilisables : c'est le plus petit réseau qui accueille 25 caméras. Un /28 (14 adresses) est trop petit."
+  },
+  {
+   "position": 5,
+   "type": "mcq_single",
+   "prompt": "La borne Wi-Fi de l'accueil diffuse deux réseaux : « Nova-Bureaux » (VLAN 10) et « Nova-Invités » (VLAN 30). Comment configurer le port du switch où elle est branchée ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "En mode accès dans le VLAN 10, le VLAN 30 passera aussi"
+    },
+    {
+     "id": "b",
+     "text": "En mode trunk (802.1Q), pour transporter les deux VLAN"
+    },
+    {
+     "id": "c",
+     "text": "En mode accès dans le VLAN 30, le plus sensible des deux"
+    },
+    {
+     "id": "d",
+     "text": "En désactivant les VLAN sur ce port, pour tout laisser passer"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Réseaux",
+   "explanation": "Un port en mode accès ne transporte qu'un seul VLAN. Pour faire passer plusieurs VLAN sur un même lien, on utilise un port trunk, où les trames sont étiquetées (802.1Q)."
+  },
+  {
+   "position": 6,
+   "type": "mcq_single",
+   "prompt": "Réseau d'Atelier Nova : bureaux en 192.168.10.0/24, serveurs en 192.168.20.0/24, Wi-Fi invités en 192.168.30.0/24. La passerelle de chaque réseau finit par .254.\n\nLes visiteurs connectés au Wi-Fi invités doivent accéder à Internet, mais jamais aux serveurs. Quelle règle de pare-feu répond au besoin ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Bloquer 192.168.30.0/24 vers 192.168.20.0/24 et autoriser 192.168.30.0/24 vers Internet"
+    },
+    {
+     "id": "b",
+     "text": "Autoriser 192.168.30.0/24 vers 192.168.20.0/24 et bloquer 192.168.30.0/24 vers Internet"
+    },
+    {
+     "id": "c",
+     "text": "Bloquer 192.168.20.0/24 vers Internet et autoriser 192.168.30.0/24 vers tous les réseaux"
+    },
+    {
+     "id": "d",
+     "text": "Autoriser 192.168.30.0/24 vers tous les réseaux et masquer le nom du Wi-Fi invités"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Réseaux",
+   "explanation": "On interdit explicitement les flux du réseau invités vers le réseau des serveurs et on n'autorise que la sortie vers Internet. Masquer le nom du Wi-Fi ne filtre rien."
+  },
+  {
+   "position": 7,
+   "type": "mcq_single",
+   "prompt": "Les postes des bureaux consultent l'intranet à l'adresse https://intranet.atelier-nova.example. Quel port faut-il autoriser vers le serveur web ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "TCP 80"
+    },
+    {
+     "id": "b",
+     "text": "UDP 53"
+    },
+    {
+     "id": "c",
+     "text": "TCP 3389"
+    },
+    {
+     "id": "d",
+     "text": "TCP 443"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Réseaux",
+   "explanation": "HTTPS utilise par défaut le port TCP 443. Le port 80 sert à HTTP (non chiffré), 53 au DNS, 3389 au bureau à distance."
+  },
+  {
+   "position": 8,
+   "type": "mcq_single",
+   "prompt": "Un commercial en télétravail doit accéder au serveur de fichiers. Quelle solution proposez-vous ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ouvrir le port 445 du serveur de fichiers sur Internet, avec un mot de passe"
+    },
+    {
+     "id": "b",
+     "text": "Ouvrir le bureau à distance (port 3389) du serveur sur Internet"
+    },
+    {
+     "id": "c",
+     "text": "Un VPN avec authentification forte, sans exposer le serveur sur Internet"
+    },
+    {
+     "id": "d",
+     "text": "Lui envoyer chaque semaine les fichiers sur une messagerie personnelle"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Réseaux",
+   "explanation": "Les partages de fichiers (445) et le bureau à distance (3389) exposés sur Internet sont des portes d'entrée classiques des rançongiciels. Le VPN crée un tunnel chiffré et authentifié vers le réseau interne."
+  },
+  {
+   "position": 9,
+   "type": "mcq_single",
+   "prompt": "Sur un poste des bureaux, la commande arp -a affiche :\n\n192.168.10.254    00-1a-2b-3c-4d-5e\n192.168.10.87     00-1a-2b-3c-4d-5e\n\nLa passerelle (.254) et le poste .87 ont la même adresse MAC. Que faut-il soupçonner ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Le serveur DHCP a distribué deux fois la même adresse IP à ces deux équipements du réseau"
+    },
+    {
+     "id": "b",
+     "text": "Le poste .87 se fait peut-être passer pour la passerelle (usurpation ARP)"
+    },
+    {
+     "id": "c",
+     "text": "Le poste .87 a simplement le même fabricant de carte réseau"
+    },
+    {
+     "id": "d",
+     "text": "La table ARP est vide : il faut redémarrer le poste"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Cybersécurité",
+   "explanation": "Deux adresses IP qui pointent vers la même adresse MAC, dont celle de la passerelle, est le signe typique d'un empoisonnement ARP : un poste intercepte le trafic destiné à la passerelle."
+  },
+  {
+   "position": 10,
+   "type": "mcq_single",
+   "prompt": "Depuis un poste des bureaux, la commande tracert 192.168.20.5 donne :\n\n1    1 ms    192.168.10.254\n2    *    *    *    Délai d'attente dépassé\n3    *    *    *    Délai d'attente dépassé\n\nOù cherchez-vous en priorité ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Après la passerelle : routage ou filtrage entre les deux réseaux, ou serveur éteint"
+    },
+    {
+     "id": "b",
+     "text": "Sur le poste : sa carte réseau ou son câble sont en panne"
+    },
+    {
+     "id": "c",
+     "text": "Sur le serveur DHCP : le poste n'a pas reçu d'adresse et ne peut joindre aucune machine du réseau"
+    },
+    {
+     "id": "d",
+     "text": "Sur le serveur DNS : le nom du serveur n'est pas résolu"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Logique et diagnostic",
+   "explanation": "Le premier saut répond : le poste et sa passerelle fonctionnent. Le blocage se situe au-delà : règle de pare-feu, route manquante ou serveur injoignable. Le DNS n'intervient pas, on a utilisé une adresse IP."
+  },
+  {
+   "position": 11,
+   "type": "mcq_single",
+   "prompt": "MARDI. Six commerciaux viennent d'arriver et doivent accéder au dossier partagé « Commercial ». Quelle est la bonne pratique dans Active Directory ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ajouter les six comptes un par un dans les droits du dossier"
+    },
+    {
+     "id": "b",
+     "text": "Leur donner à tous le mot de passe d'un compte commun"
+    },
+    {
+     "id": "c",
+     "text": "Donner les droits au groupe « Tout le monde », plus simple à gérer au quotidien pour le service"
+    },
+    {
+     "id": "d",
+     "text": "Les placer dans un groupe « Commercial » et donner les droits à ce groupe"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Systèmes",
+   "explanation": "On attribue les droits à des groupes, jamais compte par compte : l'arrivée ou le départ d'une personne se gère alors en l'ajoutant ou en la retirant du groupe."
+  },
+  {
+   "position": 12,
+   "type": "mcq_single",
+   "prompt": "Le dossier « Paie » est partagé avec le droit de partage « Modification » pour le groupe RH. Léa, membre de ce groupe, n'a que le droit NTFS « Lecture ». Que peut-elle faire en passant par le réseau ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Lire et modifier les fichiers"
+    },
+    {
+     "id": "b",
+     "text": "Rien du tout : les deux droits se contredisent et s'annulent"
+    },
+    {
+     "id": "c",
+     "text": "Lire les fichiers, sans pouvoir les modifier"
+    },
+    {
+     "id": "d",
+     "text": "Tout faire, y compris changer les droits"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Systèmes",
+   "explanation": "Quand on accède par le réseau, c'est le droit le plus restrictif entre le partage et NTFS qui s'applique : ici, la lecture."
+  },
+  {
+   "position": 13,
+   "type": "mcq_single",
+   "prompt": "Sur le serveur Linux, ls -l affiche :\n\n-rwxr-x--- 1 root compta 2048 cloture.sh\n\nTom est membre du groupe compta. Que peut-il faire de ce fichier ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Le lire, le modifier et l'exécuter"
+    },
+    {
+     "id": "b",
+     "text": "Le lire et l'exécuter, mais pas le modifier"
+    },
+    {
+     "id": "c",
+     "text": "Seulement le lire"
+    },
+    {
+     "id": "d",
+     "text": "Rien : seul root, le propriétaire, a accès à ce fichier"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Systèmes",
+   "explanation": "Les droits se lisent par blocs de trois : rwx pour le propriétaire (root), r-x pour le groupe (compta), --- pour les autres. Tom, dans le groupe, peut lire et exécuter."
+  },
+  {
+   "position": 14,
+   "type": "mcq_single",
+   "prompt": "Un salarié quitte Atelier Nova ce soir. Que faites-vous de son compte Active Directory ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Le désactiver et le retirer de ses groupes, puis le supprimer plus tard"
+    },
+    {
+     "id": "b",
+     "text": "Le supprimer tout de suite pour libérer la licence"
+    },
+    {
+     "id": "c",
+     "text": "Le laisser actif pour que son remplaçant l'utilise"
+    },
+    {
+     "id": "d",
+     "text": "Changer seulement son nom pour celui du remplaçant, qui reprendra ses accès"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Systèmes",
+   "explanation": "On désactive d'abord : l'accès est coupé, mais les données, la boîte mail et l'historique restent disponibles. La suppression intervient après la durée de conservation prévue."
+  },
+  {
+   "position": 15,
+   "type": "mcq_single",
+   "prompt": "La direction veut que les postes du service Comptabilité se verrouillent après 10 minutes d'inactivité, et seulement ceux-là. Comment faites-vous ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Avec une GPO liée à tout le domaine, plus rapide à mettre en place et plus simple à suivre"
+    },
+    {
+     "id": "b",
+     "text": "En réglant l'écran de veille à la main sur chaque poste"
+    },
+    {
+     "id": "c",
+     "text": "En envoyant un mail de consigne aux comptables"
+    },
+    {
+     "id": "d",
+     "text": "Avec une stratégie de groupe (GPO) liée à l'unité d'organisation Comptabilité"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Systèmes",
+   "explanation": "Une GPO liée à une unité d'organisation ne s'applique qu'aux objets de cette OU. C'est centralisé, vérifiable, et les utilisateurs ne peuvent pas le contourner."
+  },
+  {
+   "position": 16,
+   "type": "mcq_single",
+   "prompt": "Le stagiaire doit pouvoir redémarrer le service web du serveur Linux, et rien d'autre. Quelle est la bonne solution ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Lui donner le mot de passe du compte root"
+    },
+    {
+     "id": "b",
+     "text": "L'ajouter au groupe sudo sans restriction, le temps de sa période de stage"
+    },
+    {
+     "id": "c",
+     "text": "Une règle sudo qui l'autorise à lancer uniquement cette commande"
+    },
+    {
+     "id": "d",
+     "text": "Passer les fichiers du service en chmod 777"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Systèmes",
+   "explanation": "Le fichier sudoers permet d'autoriser un utilisateur à exécuter une commande précise avec les droits root : c'est le principe du moindre privilège, et chaque usage est journalisé."
+  },
+  {
+   "position": 17,
+   "type": "mcq_single",
+   "prompt": "L'intranet ne répond plus. Sur le serveur, df -h affiche :\n\nSys. de fichiers  Taille  Utilisé  Dispo  Uti%  Monté sur\n/dev/sda1           30G      9G    21G   30%  /\n/dev/sda2           20G     20G      0  100%  /var\n\nQuelle est la cause la plus probable de la panne ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "La partition / est presque vide : il manque des fichiers système indispensables au service"
+    },
+    {
+     "id": "b",
+     "text": "La partition /var est pleine : le service ne peut plus écrire ses fichiers"
+    },
+    {
+     "id": "c",
+     "text": "Le disque /dev/sda1 est en panne et doit être remplacé"
+    },
+    {
+     "id": "d",
+     "text": "Le serveur manque de mémoire vive pour le service web"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Logique et diagnostic",
+   "explanation": "/var contient notamment les journaux et les données des services. À 100 %, plus rien ne peut y être écrit et les services s'arrêtent. On cherche ce qui remplit la partition (souvent des journaux)."
+  },
+  {
+   "position": 18,
+   "type": "mcq_single",
+   "prompt": "Vous relancez le service web. systemctl status nginx affiche :\n\nActive: failed\nbind() to 0.0.0.0:80 failed (98: Address already in use)\n\nQue signifie ce message ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Un autre programme utilise déjà le port 80"
+    },
+    {
+     "id": "b",
+     "text": "L'adresse IP du serveur est utilisée par un autre poste"
+    },
+    {
+     "id": "c",
+     "text": "Le pare-feu bloque le port 80 en entrée"
+    },
+    {
+     "id": "d",
+     "text": "Le fichier de configuration de nginx a été supprimé"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Logique et diagnostic",
+   "explanation": "« Address already in use » sur 0.0.0.0:80 : le port 80 est déjà occupé par un autre processus (un autre serveur web, par exemple). nginx ne peut pas s'y mettre à l'écoute."
+  },
+  {
+   "position": 19,
+   "type": "mcq_single",
+   "prompt": "Quelle commande vous montre quel programme écoute sur le port 80 du serveur Linux ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "ip a"
+    },
+    {
+     "id": "b",
+     "text": "cat /etc/hosts"
+    },
+    {
+     "id": "c",
+     "text": "systemctl enable nginx"
+    },
+    {
+     "id": "d",
+     "text": "ss -tlnp"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Logique et diagnostic",
+   "explanation": "ss -tlnp liste les ports TCP en écoute avec le processus associé. ip a affiche les adresses, /etc/hosts des correspondances de noms, et systemctl enable active un service au démarrage."
+  },
+  {
+   "position": 20,
+   "type": "mcq_single",
+   "prompt": "Les sauvegardes d'Atelier Nova sont faites chaque nuit sur un NAS, posé dans la même salle que les serveurs et toujours connecté au réseau. Que manque-t-il en priorité ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Une deuxième sauvegarde sur le même NAS"
+    },
+    {
+     "id": "b",
+     "text": "Une sauvegarde plus fréquente, toutes les heures"
+    },
+    {
+     "id": "c",
+     "text": "Une copie hors site ou déconnectée du réseau"
+    },
+    {
+     "id": "d",
+     "text": "Un NAS plus rapide, avec des disques SSD"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Cybersécurité",
+   "explanation": "Règle 3-2-1 : 3 copies, 2 supports, 1 hors site. Un incendie, un vol ou un rançongiciel qui chiffre le réseau détruirait ici les données ET la sauvegarde."
+  },
+  {
+   "position": 21,
+   "type": "mcq_single",
+   "prompt": "MERCREDI, 10 h. La comptable vous transfère ce mail :\n\nDe : Direction <direction@atelier-n0va.example>\nObjet : URGENT virement fournisseur avant midi\n\nL'adresse normale de l'entreprise est @atelier-nova.example. Quel indice trahit la fraude ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Le mot « Direction » affiché comme nom d'expéditeur"
+    },
+    {
+     "id": "b",
+     "text": "Le nom de domaine : un zéro remplace la lettre o"
+    },
+    {
+     "id": "c",
+     "text": "Le fait que le mail parle d'un fournisseur"
+    },
+    {
+     "id": "d",
+     "text": "Le fait que le mail soit arrivé le matin"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Cybersécurité",
+   "explanation": "Le domaine imite celui de l'entreprise à un caractère près (typosquattage). Le nom affiché ne prouve rien : seul le domaine réel de l'adresse compte. L'urgence est un second signal."
+  },
+  {
+   "position": 22,
+   "type": "mcq_single",
+   "prompt": "Dans les en-têtes du même mail, vous lisez :\n\nFrom: direction@atelier-n0va.example\nReply-To: dir.nova.paiement@webmail.example\n\nQue signifie la ligne Reply-To ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Les réponses partiront vers cette autre adresse, pas vers l'expéditeur affiché"
+    },
+    {
+     "id": "b",
+     "text": "Le mail a été relu et validé par le serveur de messagerie avant d'être remis à la comptable"
+    },
+    {
+     "id": "c",
+     "text": "Le mail a été envoyé en copie à cette autre adresse"
+    },
+    {
+     "id": "d",
+     "text": "Le mail a été chiffré avec la clé de cette autre adresse"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Cybersécurité",
+   "explanation": "Reply-To indique où envoyer la réponse. Les fraudeurs l'utilisent pour récupérer les réponses sur une boîte qu'ils contrôlent, tout en affichant une adresse d'apparence légitime."
+  },
+  {
+   "position": 23,
+   "type": "mcq_single",
+   "prompt": "Le mail contenait une pièce jointe nommée facture_novembre.pdf.exe. Que pouvez-vous en dire ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "C'est un PDF protégé par un mot de passe"
+    },
+    {
+     "id": "b",
+     "text": "C'est un PDF compressé pour passer plus vite par la messagerie"
+    },
+    {
+     "id": "c",
+     "text": "C'est un PDF signé par son auteur"
+    },
+    {
+     "id": "d",
+     "text": "C'est un programme exécutable déguisé en document PDF"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Cybersécurité",
+   "explanation": "Seule la dernière extension compte : .exe est un programme. La double extension (.pdf.exe) sert à tromper l'utilisateur, surtout quand Windows masque les extensions connues."
+  },
+  {
+   "position": 24,
+   "type": "mcq_single",
+   "prompt": "La comptable avoue avoir cliqué sur un lien du mail et saisi son mot de passe sur la page affichée. Que faites-vous en premier ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Supprimer le mail de sa boîte de réception"
+    },
+    {
+     "id": "b",
+     "text": "Attendre de voir si quelque chose d'anormal se produit sur son compte dans la journée"
+    },
+    {
+     "id": "c",
+     "text": "Réinitialiser son mot de passe et fermer toutes ses sessions ouvertes"
+    },
+    {
+     "id": "d",
+     "text": "Réinstaller entièrement son poste de travail"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Cybersécurité",
+   "explanation": "Le mot de passe est connu de l'attaquant : il faut le rendre inutilisable immédiatement et couper les sessions déjà ouvertes. Ensuite seulement, on analyse ce qui a été fait avec le compte."
+  },
+  {
+   "position": 25,
+   "type": "mcq_single",
+   "prompt": "Le journal de la messagerie montre pour le compte de la comptable :\n\n09:02  connexion réussie  Paris, France\n09:41  connexion réussie  Lagos, Nigeria\n09:43  règle créée : transférer tous les mails vers une adresse externe\n\nQue concluez-vous ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "La comptable est en déplacement : rien d'anormal"
+    },
+    {
+     "id": "b",
+     "text": "Le compte est utilisé par un tiers, qui détourne les mails : il faut supprimer la règle"
+    },
+    {
+     "id": "c",
+     "text": "Le journal contient une erreur de fuseau horaire"
+    },
+    {
+     "id": "d",
+     "text": "La messagerie a créé cette règle toute seule pour sauvegarder les mails de la comptable"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Cybersécurité",
+   "explanation": "Deux connexions à 39 minutes d'écart depuis deux continents sont impossibles pour une même personne. La règle de transfert est une technique classique pour continuer à lire les mails après un changement de mot de passe."
+  },
+  {
+   "position": 26,
+   "type": "mcq_single",
+   "prompt": "L'antivirus identifie la pièce jointe grâce à son empreinte SHA-256. À quoi sert une empreinte (hash) dans ce cas ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "À reconnaître un fichier : deux fichiers identiques ont la même empreinte"
+    },
+    {
+     "id": "b",
+     "text": "À chiffrer le fichier pour le rendre illisible"
+    },
+    {
+     "id": "c",
+     "text": "À compresser le fichier pour l'analyser plus vite"
+    },
+    {
+     "id": "d",
+     "text": "À retrouver le contenu d'origine du fichier à partir de sa seule empreinte SHA-256"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Cybersécurité",
+   "explanation": "Une fonction de hachage produit une empreinte de taille fixe, propre au contenu. Elle sert à identifier un fichier ou à vérifier son intégrité. Elle ne chiffre pas et ne se « déchiffre » pas."
+  },
+  {
+   "position": 27,
+   "type": "mcq_single",
+   "prompt": "Le journal du pare-feu montre, pour le poste de la comptable :\n\n10:01:00  192.168.10.42 -> 203.0.113.66:4444  autorisé\n10:02:00  192.168.10.42 -> 203.0.113.66:4444  autorisé\n10:03:00  192.168.10.42 -> 203.0.113.66:4444  autorisé\n\nQue vous évoque ce trafic ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Une mise à jour automatique de Windows"
+    },
+    {
+     "id": "b",
+     "text": "Une synchronisation normale de l'horloge du poste"
+    },
+    {
+     "id": "c",
+     "text": "Une sauvegarde du poste vers le NAS de l'entreprise, lancée automatiquement chaque minute"
+    },
+    {
+     "id": "d",
+     "text": "Un programme malveillant qui contacte régulièrement le serveur de l'attaquant"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Cybersécurité",
+   "explanation": "Une connexion sortante toutes les 60 secondes, vers une adresse externe et un port inhabituel, ressemble à une balise : le poste infecté vient chercher ses ordres auprès d'un serveur de commande."
+  },
+  {
+   "position": 28,
+   "type": "mcq_single",
+   "prompt": "Le poste de la comptable est allumé et probablement infecté. Quel est le bon réflexe ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "L'éteindre immédiatement en maintenant le bouton d'alimentation"
+    },
+    {
+     "id": "b",
+     "text": "Lancer une défragmentation du disque pour le nettoyer"
+    },
+    {
+     "id": "c",
+     "text": "Le couper du réseau sans l'éteindre, pour garder les traces en mémoire"
+    },
+    {
+     "id": "d",
+     "text": "Le laisser connecté au réseau pour observer en direct ce que fait l'attaquant"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Cybersécurité",
+   "explanation": "Isoler le poste stoppe la propagation et la fuite de données. Le laisser allumé conserve la mémoire vive (processus, connexions), précieuse pour l'analyse."
+  },
+  {
+   "position": 29,
+   "type": "mcq_single",
+   "prompt": "La boîte mail piratée contenait des bulletins de paie. Que prévoit le RGPD pour une telle violation de données ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "La déclarer à la CNIL dans un délai d'un an"
+    },
+    {
+     "id": "b",
+     "text": "La notifier à la CNIL dans les 72 heures si elle présente un risque pour les personnes"
+    },
+    {
+     "id": "c",
+     "text": "La signaler uniquement à l'éditeur de la messagerie"
+    },
+    {
+     "id": "d",
+     "text": "Ne rien déclarer tant qu'aucune plainte n'est déposée"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Cybersécurité",
+   "explanation": "Le responsable de traitement notifie la CNIL au plus tard 72 heures après avoir pris connaissance de la violation, sauf si elle ne présente pas de risque pour les personnes."
+  },
+  {
+   "position": 30,
+   "type": "mcq_multi",
+   "prompt": "Après l'incident, cochez les mesures qui réduisent vraiment le risque d'hameçonnage (3 réponses attendues) :",
+   "options": [
+    {
+     "id": "a",
+     "text": "Masquer l'adresse de l'expéditeur pour alléger l'affichage des mails"
+    },
+    {
+     "id": "b",
+     "text": "Activer l'authentification multifacteur sur la messagerie"
+    },
+    {
+     "id": "c",
+     "text": "Former régulièrement les salariés avec de faux mails d'exercice"
+    },
+    {
+     "id": "d",
+     "text": "Filtrer les mails entrants et marquer ceux qui viennent de l'extérieur"
+    }
+   ],
+   "correct": [
+    "b",
+    "c",
+    "d"
+   ],
+   "points": 1,
+   "domain": "Cybersécurité",
+   "explanation": "MFA, sensibilisation et filtrage se complètent. Masquer l'adresse de l'expéditeur ferait disparaître le principal indice permettant de repérer une fraude."
+  },
+  {
+   "position": 31,
+   "type": "mcq_single",
+   "prompt": "JEUDI. Votre tuteur vous montre ce script Bash :\n\nfor u in alice bob\ndo\n    echo \"Compte : $u\"\ndone\n\nQu'affiche-t-il ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Compte : $u, deux fois"
+    },
+    {
+     "id": "b",
+     "text": "Compte : alice bob, affiché une seule fois sur une ligne"
+    },
+    {
+     "id": "c",
+     "text": "Compte : u, deux fois"
+    },
+    {
+     "id": "d",
+     "text": "Compte : alice puis Compte : bob, sur deux lignes"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Scripting et programmation",
+   "explanation": "La boucle parcourt la liste : u vaut « alice », puis « bob ». Entre guillemets doubles, $u est remplacé par sa valeur."
+  },
+  {
+   "position": 32,
+   "type": "mcq_single",
+   "prompt": "Que fait cette commande sur le serveur Linux ?\n\ngrep \"Failed password\" /var/log/auth.log | wc -l",
+   "options": [
+    {
+     "id": "a",
+     "text": "Elle supprime du journal toutes les lignes qui contiennent « Failed password »"
+    },
+    {
+     "id": "b",
+     "text": "Elle affiche les mots de passe qui ont échoué"
+    },
+    {
+     "id": "c",
+     "text": "Elle compte les lignes du journal qui contiennent « Failed password »"
+    },
+    {
+     "id": "d",
+     "text": "Elle bloque les adresses qui ont échoué"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Scripting et programmation",
+   "explanation": "grep garde les lignes contenant le texte, wc -l compte ces lignes : on obtient le nombre d'échecs d'authentification enregistrés."
+  },
+  {
+   "position": 33,
+   "type": "mcq_single",
+   "prompt": "Voici un extrait de /var/log/auth.log :\n\nFailed password for root from 203.0.113.45\nFailed password for admin from 203.0.113.45\nAccepted password for lea from 192.168.10.57\nFailed password for root from 198.51.100.7\nFailed password for test from 203.0.113.45\n\nCombien de tentatives échouées viennent de 203.0.113.45 ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "4"
+    },
+    {
+     "id": "b",
+     "text": "3"
+    },
+    {
+     "id": "c",
+     "text": "2"
+    },
+    {
+     "id": "d",
+     "text": "5"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Scripting et programmation",
+   "explanation": "Trois lignes « Failed password » contiennent 203.0.113.45 (root, admin, test). La quatrième vient de 198.51.100.7, et la ligne « Accepted » est une connexion réussie."
+  },
+  {
+   "position": 34,
+   "type": "mcq_single",
+   "prompt": "Qu'affiche ce code Python ?\n\nports = [22, 80, 443, 3389]\nfor p in ports:\n    if p > 100:\n        print(p)",
+   "options": [
+    {
+     "id": "a",
+     "text": "443 puis 3389"
+    },
+    {
+     "id": "b",
+     "text": "22 puis 80"
+    },
+    {
+     "id": "c",
+     "text": "22, 80, 443 puis 3389"
+    },
+    {
+     "id": "d",
+     "text": "Rien"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Scripting et programmation",
+   "explanation": "La boucle passe sur chaque port et n'affiche que ceux strictement supérieurs à 100 : 443 et 3389."
+  },
+  {
+   "position": 35,
+   "type": "mcq_single",
+   "prompt": "Qu'affiche ce code Python ?\n\nservices = {\"lea\": \"compta\", \"tom\": \"informatique\"}\nprint(services[\"tom\"])",
+   "options": [
+    {
+     "id": "a",
+     "text": "tom"
+    },
+    {
+     "id": "b",
+     "text": "compta"
+    },
+    {
+     "id": "c",
+     "text": "2"
+    },
+    {
+     "id": "d",
+     "text": "informatique"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Scripting et programmation",
+   "explanation": "Un dictionnaire associe une clé à une valeur. services[\"tom\"] renvoie la valeur associée à la clé « tom »."
+  },
+  {
+   "position": 36,
+   "type": "mcq_single",
+   "prompt": "Que fait cette commande PowerShell ?\n\nGet-ADUser -Filter * -Properties LastLogonDate | Where-Object { $_.LastLogonDate -lt (Get-Date).AddDays(-90) }",
+   "options": [
+    {
+     "id": "a",
+     "text": "Elle supprime les comptes créés il y a plus de 90 jours"
+    },
+    {
+     "id": "b",
+     "text": "Elle désactive pendant 90 jours les comptes qui ne se sont jamais connectés au domaine"
+    },
+    {
+     "id": "c",
+     "text": "Elle liste les comptes qui ne se sont pas connectés depuis plus de 90 jours"
+    },
+    {
+     "id": "d",
+     "text": "Elle liste les comptes qui expirent dans 90 jours"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Scripting et programmation",
+   "explanation": "Get-ADUser récupère les comptes avec leur dernière connexion ; Where-Object ne garde que ceux dont cette date est antérieure (-lt) à aujourd'hui moins 90 jours. Rien n'est modifié."
+  },
+  {
+   "position": 37,
+   "type": "mcq_single",
+   "prompt": "Que fait ce script Bash ?\n\nif ping -c 1 192.168.20.5 > /dev/null\nthen\n    echo \"OK\"\nelse\n    echo \"PANNE\"\nfi",
+   "options": [
+    {
+     "id": "a",
+     "text": "Il affiche toujours OK puis PANNE"
+    },
+    {
+     "id": "b",
+     "text": "Il affiche OK si le serveur répond au ping, PANNE sinon"
+    },
+    {
+     "id": "c",
+     "text": "Il envoie un ping au serveur toutes les secondes"
+    },
+    {
+     "id": "d",
+     "text": "Il redémarre le serveur à distance s'il ne répond pas au ping"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Scripting et programmation",
+   "explanation": "Le if teste le résultat de la commande ping (un seul paquet, affichage masqué). Si elle réussit, le script affiche OK ; sinon, PANNE."
+  },
+  {
+   "position": 38,
+   "type": "mcq_single",
+   "prompt": "Dans la table de planification (crontab) du serveur, vous lisez :\n\n0 2 * * * /opt/scripts/sauvegarde.sh\n\nQuand ce script est-il lancé ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Tous les jours à 2 h 00"
+    },
+    {
+     "id": "b",
+     "text": "Toutes les 2 heures, jour et nuit"
+    },
+    {
+     "id": "c",
+     "text": "Le 2 de chaque mois"
+    },
+    {
+     "id": "d",
+     "text": "Toutes les 2 minutes"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Scripting et programmation",
+   "explanation": "Les cinq champs sont : minute, heure, jour du mois, mois, jour de la semaine. « 0 2 * * * » signifie minute 0, heure 2, tous les jours."
+  },
+  {
+   "position": 39,
+   "type": "mcq_single",
+   "prompt": "Un script de création de comptes, rangé sur un partage lisible par tous, contient la ligne :\n\n$motDePasse = \"NovaAdmin2026!\"\n\nQuel est le problème ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Le mot de passe est trop court pour un administrateur"
+    },
+    {
+     "id": "b",
+     "text": "Le script va s'arrêter : PowerShell refuse les mots de passe"
+    },
+    {
+     "id": "c",
+     "text": "Le mot de passe sera affiché en clair à l'écran à chaque lancement du script"
+    },
+    {
+     "id": "d",
+     "text": "Toute personne qui lit le script obtient le mot de passe de l'administrateur"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Scripting et programmation",
+   "explanation": "Un secret écrit en clair dans un script est accessible à tous ceux qui peuvent lire le fichier, et se retrouve dans les sauvegardes et les copies. On utilise un coffre de secrets ou une saisie au lancement."
+  },
+  {
+   "position": 40,
+   "type": "mcq_single",
+   "prompt": "Le script sauvegarde.sh ne doit être lisible, modifiable et exécutable que par son propriétaire. Quelle commande utilisez-vous ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "chmod 777 sauvegarde.sh"
+    },
+    {
+     "id": "b",
+     "text": "chmod 644 sauvegarde.sh"
+    },
+    {
+     "id": "c",
+     "text": "chmod 700 sauvegarde.sh"
+    },
+    {
+     "id": "d",
+     "text": "chmod 755 sauvegarde.sh"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Systèmes",
+   "explanation": "7 = lecture, écriture, exécution pour le propriétaire ; 0 = aucun droit pour le groupe ; 0 = aucun droit pour les autres."
+  },
+  {
+   "position": 41,
+   "type": "mcq_single",
+   "prompt": "VENDREDI. Un prestataire a scanné l'adresse publique d'Atelier Nova depuis Internet :\n\n443/tcp   open   https\n445/tcp   open   microsoft-ds\n3389/tcp  open   ms-wbt-server\n\nQue faut-il fermer en priorité ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Le port 443, car le site web est le plus visible"
+    },
+    {
+     "id": "b",
+     "text": "Les ports 445 (partage de fichiers) et 3389 (bureau à distance)"
+    },
+    {
+     "id": "c",
+     "text": "Aucun : un port ouvert n'est pas un risque"
+    },
+    {
+     "id": "d",
+     "text": "Les trois ports sans distinction, quitte à couper le site web quelques jours"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Cybersécurité",
+   "explanation": "Le partage de fichiers Windows et le bureau à distance ne doivent jamais être exposés sur Internet : ce sont des cibles permanentes. Le port 443 est légitime pour un site web."
+  },
+  {
+   "position": 42,
+   "type": "mcq_single",
+   "prompt": "Le pare-feu lit ses règles de haut en bas et applique la première qui correspond :\n\n1. Autoriser  192.168.10.0/24  ->  Internet\n2. Bloquer    192.168.10.57    ->  Internet\n\nLe poste 192.168.10.57 peut-il aller sur Internet ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Oui : la règle 1 s'applique avant la règle 2"
+    },
+    {
+     "id": "b",
+     "text": "Non : la règle 2 le bloque"
+    },
+    {
+     "id": "c",
+     "text": "Non : deux règles contradictoires bloquent tout"
+    },
+    {
+     "id": "d",
+     "text": "Oui, mais seulement une fois sur deux"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Réseaux",
+   "explanation": "192.168.10.57 fait partie de 192.168.10.0/24 : la règle 1 correspond en premier et le trafic est autorisé. Pour bloquer ce poste, la règle la plus précise doit être placée au-dessus."
+  },
+  {
+   "position": 43,
+   "type": "mcq_single",
+   "prompt": "Ce matin, tous les navigateurs affichent une alerte de sécurité en ouvrant l'intranet en HTTPS. Personne n'a touché à la configuration. Que vérifiez-vous en premier ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Le câble réseau du serveur web"
+    },
+    {
+     "id": "b",
+     "text": "La version du navigateur installée sur chaque poste"
+    },
+    {
+     "id": "c",
+     "text": "La taille du disque du serveur web"
+    },
+    {
+     "id": "d",
+     "text": "La date d'expiration du certificat du serveur"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Logique et diagnostic",
+   "explanation": "Une alerte qui apparaît d'un coup sur tous les postes, sans changement de configuration, fait d'abord penser à un certificat arrivé à expiration."
+  },
+  {
+   "position": 44,
+   "type": "mcq_single",
+   "prompt": "Atelier Nova active l'authentification multifacteur (MFA) sur le VPN. Contre quoi protège-t-elle surtout ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Contre les pannes du serveur VPN"
+    },
+    {
+     "id": "b",
+     "text": "Contre les virus présents sur le poste"
+    },
+    {
+     "id": "c",
+     "text": "Contre l'usage d'un mot de passe volé"
+    },
+    {
+     "id": "d",
+     "text": "Contre l'écoute du trafic sur le Wi-Fi"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Cybersécurité",
+   "explanation": "Avec la MFA, le mot de passe seul ne suffit plus : il faut un second facteur (application, clé). Un mot de passe récupéré par hameçonnage devient donc insuffisant."
+  },
+  {
+   "position": 45,
+   "type": "mcq_single",
+   "prompt": "Le stagiaire a été ajouté au groupe « Admins du domaine » pour pouvoir installer une imprimante. Qu'en pensez-vous ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "C'est normal : installer une imprimante demande tous les droits sur le domaine"
+    },
+    {
+     "id": "b",
+     "text": "C'est excessif : il faut le retirer et lui déléguer uniquement ce droit"
+    },
+    {
+     "id": "c",
+     "text": "C'est sans risque tant qu'il ne connaît pas le réseau"
+    },
+    {
+     "id": "d",
+     "text": "C'est pratique : il pourra aider sur d'autres tâches"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Cybersécurité",
+   "explanation": "Principe du moindre privilège : chacun n'a que les droits nécessaires à sa tâche. Un compte administrateur du domaine compromis donne la main sur toute l'entreprise."
+  },
+  {
+   "position": 46,
+   "type": "mcq_single",
+   "prompt": "Une application interne enregistre les mots de passe des salariés en clair dans sa base de données. Que recommandez-vous ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Les stocker hachés avec un sel, avec un algorithme prévu pour cela (bcrypt, Argon2)"
+    },
+    {
+     "id": "b",
+     "text": "Les encoder en Base64 pour qu'ils ne soient pas lisibles"
+    },
+    {
+     "id": "c",
+     "text": "Les laisser en clair, mais cacher la base derrière le pare-feu"
+    },
+    {
+     "id": "d",
+     "text": "Les chiffrer avec une clé rangée dans la même base"
+    }
+   ],
+   "correct": [
+    "a"
+   ],
+   "points": 1,
+   "domain": "Cybersécurité",
+   "explanation": "Un hachage salé et lent rend les mots de passe inexploitables même si la base est volée. Base64 n'est qu'un encodage réversible, et une clé rangée avec les données ne protège rien."
+  },
+  {
+   "position": 47,
+   "type": "mcq_single",
+   "prompt": "L'éditeur du pare-feu publie un correctif de sécurité critique. Quelle est la bonne démarche ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "L'installer tout de suite en pleine journée, sans prévenir personne ni sauvegarder la configuration"
+    },
+    {
+     "id": "b",
+     "text": "Attendre la prochaine maintenance annuelle"
+    },
+    {
+     "id": "c",
+     "text": "Attendre qu'une attaque soit constatée"
+    },
+    {
+     "id": "d",
+     "text": "Sauvegarder la configuration, puis l'installer rapidement sur un créneau annoncé"
+    }
+   ],
+   "correct": [
+    "d"
+   ],
+   "points": 1,
+   "domain": "Cybersécurité",
+   "explanation": "Un correctif critique sur un équipement exposé se traite vite, mais proprement : sauvegarde de la configuration, créneau annoncé, possibilité de revenir en arrière."
+  },
+  {
+   "position": 48,
+   "type": "mcq_single",
+   "prompt": "Quatre demandes arrivent en même temps. Laquelle traitez-vous en premier ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Un salarié veut un second écran"
+    },
+    {
+     "id": "b",
+     "text": "L'imprimante du 2e étage n'a plus de toner"
+    },
+    {
+     "id": "c",
+     "text": "La messagerie est en panne pour toute l'entreprise"
+    },
+    {
+     "id": "d",
+     "text": "Une collègue a oublié le mot de passe de son intranet"
+    }
+   ],
+   "correct": [
+    "c"
+   ],
+   "points": 1,
+   "domain": "Logique et diagnostic",
+   "explanation": "On priorise selon l'impact et l'urgence : une panne qui bloque toute l'entreprise passe avant une demande de confort ou un incident individuel."
+  },
+  {
+   "position": 49,
+   "type": "mcq_single",
+   "prompt": "Le serveur de fichiers est très lent tous les jours entre 12 h et 13 h, et seulement sur ce créneau. Quelle hypothèse vérifiez-vous en premier ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Un disque dur en train de tomber en panne"
+    },
+    {
+     "id": "b",
+     "text": "Une sauvegarde ou une tâche planifiée qui tourne sur ce créneau"
+    },
+    {
+     "id": "c",
+     "text": "Une attaque par déni de service venue d'Internet, lancée chaque midi"
+    },
+    {
+     "id": "d",
+     "text": "Un câble réseau abîmé sur le serveur"
+    }
+   ],
+   "correct": [
+    "b"
+   ],
+   "points": 1,
+   "domain": "Logique et diagnostic",
+   "explanation": "Un ralentissement régulier, à heure fixe, évoque d'abord une tâche planifiée (sauvegarde, analyse antivirus). Une panne matérielle ne respecte pas un horaire."
+  },
+  {
+   "position": 50,
+   "type": "mcq_multi",
+   "prompt": "Dernière tâche de la semaine : modifier la configuration du switch principal. Cochez les précautions à prendre (3 réponses attendues) :",
+   "options": [
+    {
+     "id": "a",
+     "text": "Faire la modification en pleine journée, pour voir tout de suite si elle gêne"
+    },
+    {
+     "id": "b",
+     "text": "Sauvegarder la configuration actuelle"
+    },
+    {
+     "id": "c",
+     "text": "Choisir un créneau et prévenir les utilisateurs concernés"
+    },
+    {
+     "id": "d",
+     "text": "Prévoir comment revenir en arrière en cas de problème"
+    }
+   ],
+   "correct": [
+    "b",
+    "c",
+    "d"
+   ],
+   "points": 1,
+   "domain": "Logique et diagnostic",
+   "explanation": "Toute intervention en production se prépare : sauvegarde, créneau annoncé, plan de retour arrière. On ne teste pas un changement aux heures de pointe."
+  }
+ ]
+}
