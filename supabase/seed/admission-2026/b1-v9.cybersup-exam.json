@@ -3,7 +3,7 @@
  "version": 1,
  "test": {
   "title": "Admission Bachelor 1 Cybersécurité 2026 (QCM v9)",
-  "description": "Au programme : 55 questions à choix multiples. Les 50 premières, en cinq parties (réflexes numériques, anglais, logique, suivre des instructions, culture numérique), ne demandent aucune connaissance technique : tout ce qu'il faut savoir est expliqué dans la question. Les 5 dernières sont des questions bonus, plus difficiles : pas d'inquiétude si vous ne savez pas y répondre. Durée : 55 minutes. Une question à la fois, sans retour en arrière : une réponse validée est définitive.",
+  "description": "Au programme : 55 questions à choix multiples. Les 50 premières, en cinq parties (réflexes numériques, anglais, logique, suivre des instructions, culture numérique), ne demandent aucune connaissance technique : tout ce qu'il faut savoir est expliqué dans la question. Les 5 dernières sont des questions bonus, plus difficiles, où vous tapez vous-même la réponse : pas d'inquiétude si vous ne savez pas y répondre. Durée : 55 minutes. Une question à la fois, sans retour en arrière : une réponse validée est définitive.",
   "formation": "Bachelor 1 Cybersécurité",
   "duration_minutes": 55,
   "pass_mark": 25,
@@ -1421,144 +1421,99 @@
    "explanation": "1010 : il y a un 1 aux positions 8 et 2. 8 + 2 = 10."
   },
   {
-   "type": "mcq_single",
-   "prompt": "Question bonus (plus difficile, pas d'inquiétude si vous ne savez pas).\n\nÀ quoi correspond l'adresse IP 127.0.0.1 ?",
-   "options": [
-    {
-     "id": "a",
-     "text": "À la box Internet de la maison"
-    },
-    {
-     "id": "b",
-     "text": "Au serveur DNS public de Google"
-    },
-    {
-     "id": "c",
-     "text": "À l'adresse de diffusion du réseau"
-    },
-    {
-     "id": "d",
-     "text": "À la machine elle-même (localhost)"
-    }
-   ],
-   "correct": [
-    "d"
-   ],
+   "type": "short_answer",
+   "prompt": "Question bonus (plus difficile, pas d'inquiétude si vous ne savez pas).\n\nSur quel port un serveur SSH écoute-t-il par défaut ? Répondez par un nombre.",
+   "options": {
+    "placeholder": "Votre réponse"
+   },
+   "correct": {
+    "answers": [
+     "22"
+    ],
+    "case_sensitive": false
+   },
    "points": 1,
    "domain": "Bonus : repérage des pépites",
-   "explanation": "127.0.0.1 est l'adresse de bouclage : elle désigne toujours la machine sur laquelle on se trouve. Elle sert par exemple à tester un site que l'on développe sur son propre ordinateur."
+   "explanation": "SSH (prise en main à distance en ligne de commande, chiffrée) utilise le port TCP 22."
   },
   {
-   "type": "mcq_single",
-   "prompt": "Question bonus (plus difficile, pas d'inquiétude si vous ne savez pas).\n\nSur quel port un serveur SSH écoute-t-il par défaut ?",
-   "options": [
-    {
-     "id": "a",
-     "text": "21"
-    },
-    {
-     "id": "b",
-     "text": "80"
-    },
-    {
-     "id": "c",
-     "text": "22"
-    },
-    {
-     "id": "d",
-     "text": "443"
-    }
-   ],
-   "correct": [
-    "c"
-   ],
+   "type": "short_answer",
+   "prompt": "Question bonus (plus difficile, pas d'inquiétude si vous ne savez pas).\n\nQuelle adresse IP désigne toujours la machine sur laquelle on se trouve (« localhost ») ? Écrivez l'adresse.",
+   "options": {
+    "placeholder": "Votre réponse"
+   },
+   "correct": {
+    "answers": [
+     "127.0.0.1",
+     "::1"
+    ],
+    "case_sensitive": false
+   },
    "points": 1,
    "domain": "Bonus : repérage des pépites",
-   "explanation": "SSH (prise en main à distance en ligne de commande, chiffrée) utilise le port TCP 22. Le port 21 sert à FTP, 80 à HTTP et 443 à HTTPS."
+   "explanation": "127.0.0.1 est l'adresse de bouclage en IPv4 (::1 en IPv6) : elle désigne toujours la machine elle-même."
   },
   {
-   "type": "mcq_single",
-   "prompt": "Question bonus (plus difficile, pas d'inquiétude si vous ne savez pas).\n\nSous Linux, que fait la commande suivante ?\n\nchmod +x script.sh",
-   "options": [
-    {
-     "id": "a",
-     "text": "Elle affiche le contenu de script.sh"
-    },
-    {
-     "id": "b",
-     "text": "Elle rend le fichier script.sh exécutable"
-    },
-    {
-     "id": "c",
-     "text": "Elle change le propriétaire de script.sh"
-    },
-    {
-     "id": "d",
-     "text": "Elle lance script.sh en administrateur"
-    }
-   ],
-   "correct": [
-    "b"
-   ],
+   "type": "short_answer",
+   "prompt": "Question bonus (plus difficile, pas d'inquiétude si vous ne savez pas).\n\nSous Linux, quel est le nom de la commande qui modifie les droits d'un fichier, par exemple pour le rendre exécutable ? Écrivez seulement le nom de la commande.",
+   "options": {
+    "placeholder": "Votre réponse"
+   },
+   "correct": {
+    "answers": [
+     "chmod",
+     "chmod +x",
+     "sudo chmod"
+    ],
+    "case_sensitive": false
+   },
    "points": 1,
    "domain": "Bonus : repérage des pépites",
-   "explanation": "chmod modifie les droits d'un fichier. +x ajoute le droit d'exécution : le script peut ensuite être lancé avec ./script.sh."
+   "explanation": "chmod modifie les droits d'un fichier. Par exemple, chmod +x script.sh ajoute le droit d'exécution."
   },
   {
-   "type": "mcq_single",
-   "prompt": "Question bonus (plus difficile, pas d'inquiétude si vous ne savez pas).\n\nÀ quoi sert l'outil nmap ?",
-   "options": [
-    {
-     "id": "a",
-     "text": "À découvrir les machines d'un réseau et leurs ports ouverts"
-    },
-    {
-     "id": "b",
-     "text": "À capturer et lire le trafic qui passe sur le réseau"
-    },
-    {
-     "id": "c",
-     "text": "À retrouver un mot de passe à partir de son empreinte"
-    },
-    {
-     "id": "d",
-     "text": "À chiffrer le contenu d'un disque dur"
-    }
-   ],
-   "correct": [
-    "a"
-   ],
+   "type": "short_answer",
+   "prompt": "Question bonus (plus difficile, pas d'inquiétude si vous ne savez pas).\n\nQuel est le nom de l'outil en ligne de commande le plus connu pour scanner les ports ouverts d'une machine ? Écrivez seulement son nom.",
+   "options": {
+    "placeholder": "Votre réponse"
+   },
+   "correct": {
+    "answers": [
+     "nmap",
+     "n-map",
+     "network mapper",
+     "zenmap"
+    ],
+    "case_sensitive": false
+   },
    "points": 1,
    "domain": "Bonus : repérage des pépites",
-   "explanation": "nmap est un scanner réseau : il repère les machines actives, les ports ouverts et les services qui y répondent. Capturer le trafic est le rôle de Wireshark, casser des empreintes celui de John the Ripper ou hashcat."
+   "explanation": "nmap (Network Mapper) repère les machines actives, les ports ouverts et les services qui y répondent. Zenmap est son interface graphique."
   },
   {
-   "type": "mcq_single",
-   "prompt": "Question bonus (plus difficile, pas d'inquiétude si vous ne savez pas).\n\nSur la page de connexion d'un site, quelqu'un tape ceci dans le champ identifiant :\n\n' OR 1=1 --\n\nQuelle attaque tente-t-il ?",
-   "options": [
-    {
-     "id": "a",
-     "text": "Une attaque par force brute"
-    },
-    {
-     "id": "b",
-     "text": "Une faille XSS"
-    },
-    {
-     "id": "c",
-     "text": "Un hameçonnage"
-    },
-    {
-     "id": "d",
-     "text": "Une injection SQL"
-    }
-   ],
-   "correct": [
-    "d"
-   ],
+   "type": "short_answer",
+   "prompt": "Question bonus (plus difficile, pas d'inquiétude si vous ne savez pas).\n\nSur la page de connexion d'un site, quelqu'un tape ceci dans le champ identifiant :\n\n' OR 1=1 --\n\nComment s'appelle cette attaque ? Répondez en deux mots.",
+   "options": {
+    "placeholder": "Votre réponse"
+   },
+   "correct": {
+    "answers": [
+     "injection sql",
+     "sql injection",
+     "injections sql",
+     "une injection sql",
+     "l'injection sql",
+     "injection de sql",
+     "injection sql.",
+     "sqli",
+     "sql injection.",
+     "injection sqli"
+    ],
+    "case_sensitive": false
+   },
    "points": 1,
    "domain": "Bonus : repérage des pépites",
-   "explanation": "L'apostrophe ferme la chaîne prévue par le développeur, OR 1=1 rend la condition toujours vraie et -- met la suite en commentaire : la requête SQL envoyée à la base est détournée."
+   "explanation": "L'apostrophe ferme la chaîne prévue par le développeur, OR 1=1 rend la condition toujours vraie et -- met la suite en commentaire : c'est une injection SQL. Réponses proches à vérifier à la main sur la copie."
   }
  ]
 }
