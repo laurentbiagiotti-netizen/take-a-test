@@ -10,3 +10,6 @@ site/dist
 tsconfig.tsbuildinfo
 __pycache__/
 .env.production
+
+# Épreuves d'admission (questions et corrigés) : jamais dans le dépôt
+supabase/seed/

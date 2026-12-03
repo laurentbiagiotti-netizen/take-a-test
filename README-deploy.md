@@ -16,7 +16,7 @@ Même fonctionnement que Cybersup-OS : `./deploy.sh` envoie le code sur `apagon@
    large_client_header_buffers 4 32k;
    ```
 5. **Premier admin** : s'inscrire sur `https://exam.cybersup.ai/signup`, puis dans l'éditeur SQL Supabase : `update profiles set role = 'admin' where email = 'laurent@cybersup.ai';`
-6. **Épreuves** : exécuter `supabase/seed/admission-2026.sql` dans l'éditeur SQL (B1, B3, Mastère, non publiées).
+6. **Épreuves** : elles ne sont pas dans le dépôt. Les importer avec `./scripts/importer-epreuve.sh chemin/vers/epreuve.cybersup-exam.json` (brouillon, à publier ensuite).
 
 ## Le fichier .env.local du serveur
 
