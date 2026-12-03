@@ -13,3 +13,6 @@ __pycache__/
 
 # Épreuves d'admission (questions et corrigés) : jamais dans le dépôt
 supabase/seed/
+
+# Trace temporaire des tests SQL
+tests/sql/schema.err
