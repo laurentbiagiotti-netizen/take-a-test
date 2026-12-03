@@ -9,3 +9,6 @@ site/dist
 
 tsconfig.tsbuildinfo
 __pycache__/
+
+# Épreuves d'admission (questions et corrigés) : jamais dans le dépôt
+supabase/seed/
