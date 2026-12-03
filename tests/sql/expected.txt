@@ -19,3 +19,4 @@ tirage-v2.sql 0
 archive-v2.sql 0
 creneaux.sql 0
 hors-bareme.sql 0
+archives.sql 0

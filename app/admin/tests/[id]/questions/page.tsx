@@ -475,9 +475,9 @@ export default function EditTest() {
 
             <Section id="danger" title="Zone sensible">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm text-muted">Supprime l&apos;épreuve, ses questions, copies, inscriptions et journaux. Irréversible.</p>
+                <p className="text-sm text-muted">L&apos;épreuve disparaît de la plateforme, mais rien n&apos;est perdu : ses questions rejoignent la banque, et ses copies, résultats, invitations, créneaux et mot-clé d&apos;agenda sont gardés dans <a className="underline" href="/admin/archives">Épreuves supprimées</a>.</p>
                 <button className="rounded-xl border border-[#c23b17]/40 px-4 py-2 text-sm font-semibold text-[#b3361a] hover:bg-[#c23b17]/10" onClick={async () => {
-                  if (!confirm(`Supprimer « ${test.title} » ?\n\nLes questions, tentatives, réponses, invitations et journaux de cet examen seront aussi supprimés. Action irréversible.`)) return;
+                  if (!confirm(`Supprimer « ${test.title} » ?\n\nCe qui est conservé :\n• les questions, avec leur corrigé, rejoignent la banque de questions (source « Épreuve supprimée : ${test.title} ») ;\n• les copies et les résultats des candidats, les invitations, les créneaux et le mot-clé d'agenda sont gardés dans « Épreuves supprimées ».\n\nCe qui s'arrête : l'épreuve n'est plus accessible aux candidats, et son mot-clé d'agenda n'inscrit plus personne. Elle ne peut pas être rétablie telle quelle.`)) return;
                   const { error } = await supabase.from("tests").delete().eq("id", id);
                   if (error) return notify(error.message);
                   window.location.href = "/admin";

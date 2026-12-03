@@ -7,6 +7,7 @@ const I = {
   classes: <path d="M16 19v-1a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v1M10 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm10 8v-1a3 3 0 0 0-2.2-2.9M15 5.1a3 3 0 0 1 0 5.8" />,
   bank: <path d="M7 4h10a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2 5h6M9 13h6M9 17h3" />,
   journal: <path d="M5 21V4m0 0h11l-2 4 2 4H5" />,
+  archive: <path d="M4 7h16v3H4zM6 10v9h12v-9M10 14h4" />,
   today: <path d="M12 3v2m0 14v2M5.6 5.6 7 7m10 10 1.4 1.4M3 12h2m14 0h2M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" />,
   mail: <path d="M4 6.5h16v11H4zM4 7l8 6 8-6" />,
   calendar: <path d="M7 3v3m10-3v3M4.5 9h15M6 5h12a1.5 1.5 0 0 1 1.5 1.5v12A1.5 1.5 0 0 1 18 20H6a1.5 1.5 0 0 1-1.5-1.5v-12A1.5 1.5 0 0 1 6 5Zm2.5 8h2m3 0h2m-7 3.5h2" />,
@@ -31,6 +32,7 @@ export default function AdminNav({ isAdmin }: { isAdmin: boolean }) {
   const tools = isAdmin ? [
     { href: "/admin/mails", label: "Mails et agenda", icon: I.mail, on: path.startsWith("/admin/mails") },
     { href: "/admin/audit", label: "Journal", icon: I.journal, on: path.startsWith("/admin/audit") },
+    { href: "/admin/archives", label: "Épreuves supprimées", icon: I.archive, on: path.startsWith("/admin/archives") },
     { href: "/admin/api", label: "API et webhooks", icon: I.api, on: path.startsWith("/admin/api") },
   ] : [];
   const item = (i: (typeof main)[number]) => (
